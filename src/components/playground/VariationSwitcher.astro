@@ -1,0 +1,64 @@
+---
+const { current } = Astro.props as { current: 'baseline' | 'atmospheric' | 'graphic' | 'editorial' | 'swiss' };
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const variations = [
+  { id: 'baseline', label: 'Baseline', path: '' },
+  { id: 'atmospheric', letter: 'A', label: 'Atmospheric', path: 'atmospheric/' },
+  { id: 'graphic', letter: 'B', label: 'Graphic', path: 'graphic/' },
+  { id: 'editorial', letter: 'C', label: 'Editorial', path: 'editorial/' },
+  { id: 'swiss', letter: 'D', label: 'Swiss', path: 'swiss/' },
+];
+---
+
+<nav class="variations" aria-label="Playground variations">
+  <div class="switcher-inner">
+    <span class="switcher-title">Playground</span>
+    <ul>
+      {variations.map(({ id, label, letter, path }) => (
+        <li>
+          <a href={`${base}playground/${path}`} aria-current={id === current ? 'page' : undefined}>
+            {letter && <span class="letter">{letter}</span>}{letter && ' '}{label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</nav>
+
+<style>
+  .variations {
+    background: #181a1e;
+    color: #d6d8dd;
+    border-bottom: 1px solid #42444b;
+    font: .8125rem/1.35 'Geist', system-ui, sans-serif;
+  }
+  .switcher-inner {
+    width: min(78rem, 100% - 2 * clamp(1.25rem, 5vw, 5rem));
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    column-gap: 1.5rem;
+  }
+  .switcher-title { color: #b1b5bf; }
+  ul { display: flex; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; column-gap: 1.15rem; }
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: .45em;
+    min-height: 2.75rem;
+    box-sizing: border-box;
+    color: inherit;
+    border-block: 2px solid transparent;
+    text-decoration: none;
+  }
+  a[aria-current="page"] { color: #fff; border-bottom-color: #f0a291; }
+  a:hover { text-decoration: underline; text-underline-offset: .22em; }
+  a:focus-visible { outline: 2px solid #f0a291; outline-offset: 2px; }
+  .letter { font-family: ui-monospace, monospace; color: #b1b5bf; }
+  @media (max-width: 37rem) {
+    .switcher-inner { display: block; }
+    .switcher-title { display: none; }
+    ul { column-gap: clamp(.55rem, 2.5vw, 1rem); }
+  }
+</style>

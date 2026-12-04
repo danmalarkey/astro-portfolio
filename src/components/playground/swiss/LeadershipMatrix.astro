@@ -1,0 +1,38 @@
+---
+import { initialDots, initialExpression, matrixSize } from './leadership-formations';
+
+const pitch = 12;
+const size = matrixSize * pitch;
+---
+
+<div class="focus-matrix">
+  <svg
+    id="focus-matrix"
+    data-leadership-matrix
+    data-expression={initialExpression}
+    viewBox={`0 0 ${size} ${size}`}
+    width={size}
+    height={size}
+    aria-hidden="true"
+    focusable="false"
+  >
+    {Array.from({ length: matrixSize ** 2 }, (_, index) => (
+      <circle
+        cx={(index % matrixSize + .5) * pitch}
+        cy={(Math.floor(index / matrixSize) + .5) * pitch}
+        r="3.15"
+        fill={`var(${initialDots.has(index) ? '--focus-dot-active' : '--focus-dot-muted'})`}
+        style={initialDots.has(index) ? '--dot-tone: 1' : undefined}
+      />
+    ))}
+  </svg>
+  <div class="focus-matrix-controls">
+    <button class="focus-matrix-control" type="button" aria-controls="focus-matrix" data-matrix-pause hidden>Pause animation</button>
+  </div>
+</div>
+
+<script>
+  import { connectLeadershipMatrix } from './leadership-motion';
+
+  document.querySelectorAll<HTMLElement>('[data-leadership]').forEach(connectLeadershipMatrix);
+</script>

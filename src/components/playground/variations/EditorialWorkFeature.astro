@@ -1,0 +1,294 @@
+---
+import { Image } from 'astro:assets';
+import { base } from './content';
+import franchiseHomepage from '../../../assets/images/playground/editorial/franchise-homepage.webp';
+import seafoodHomepage from '../../../assets/images/playground/editorial/seafood-homepage.webp';
+import veteransHomepage from '../../../assets/images/playground/editorial/veterans-homepage.webp';
+
+interface Props {
+  instance?: string;
+  bleed?: boolean;
+}
+
+const { instance = 'work', bleed = false } = Astro.props;
+
+const projects = [
+  {
+    id: 'insurance',
+    source: `${base}images/case-studies/home/insurance.png`,
+    title: 'Regulated insurance',
+    description: 'Connecting agents, members, and underwriting through shared operations.',
+  },
+  {
+    id: 'franchise',
+    title: 'Franchise operations',
+    description: 'Designing around the work of managing commercial fence projects.',
+    image: franchiseHomepage,
+  },
+  {
+    id: 'seafood',
+    title: 'Seafood supply chain',
+    description: 'Supporting complex production and distribution activities through software.',
+    image: seafoodHomepage,
+  },
+  {
+    id: 'veterans',
+    title: 'Veteran services data',
+    description: 'Making sensitive intake and data management more usable.',
+    image: veteransHomepage,
+  },
+];
+---
+
+<div class:list={['work-feature', bleed && 'work-feature--bleed']} data-work-feature>
+  {!bleed && <div class="controls" hidden>
+    <button type="button" data-step="-1" aria-label="Previous project"><span aria-hidden="true">←</span></button>
+    <button type="button" data-step="1" aria-label="Next project"><span aria-hidden="true">→</span></button>
+  </div>}
+
+  <fieldset>
+    <legend class="visually-hidden">Select a work domain</legend>
+    <div class="gallery">
+      {projects.map(({ id, title, image, source }, index) => {
+        const visual = source ? (
+          <img src={source} alt="" width="2860" height="7332" loading="lazy" decoding="async" />
+        ) : (
+          <Image
+            src={image}
+            alt=""
+            widths={[320, 560, 960, 1440]}
+            sizes={bleed ? '100vw' : '(max-width: 736px) 90vw, (max-width: 1280px) 57vw, 755px'}
+            loading="lazy"
+          />
+        );
+        return (
+        <div class:list={['panel', `panel--${id}`]}>
+          <input
+            type="radio"
+            name={`${instance}-choice`}
+            id={`${instance}-choice-${id}`}
+            aria-labelledby={`${instance}-title-${id}`}
+            aria-describedby={`${instance}-description-${id}`}
+            checked={index === 0}
+          />
+          <label for={`${instance}-choice-${id}`}>{bleed ? title : visual}</label>
+          {bleed && <div class="single-image">{visual}</div>}
+        </div>
+        );
+      })}
+    </div>
+  </fieldset>
+
+  <div class="descriptions">
+    {projects.map(({ id, title, description }) => (
+      <div class:list={['project-details', `description--${id}`]}>
+        <h3 id={`${instance}-title-${id}`}>{title}</h3>
+        <p id={`${instance}-description-${id}`}>{description}</p>
+      </div>
+    ))}
+  </div>
+  <p class="visually-hidden" role="status" data-project-status></p>
+</div>
+
+<script>
+  document.querySelectorAll('[data-work-feature]').forEach(feature => {
+    const controls = feature.querySelector<HTMLElement>('.controls');
+    const status = feature.querySelector('[data-project-status]');
+    const choices = Array.from(feature.querySelectorAll<HTMLInputElement>('input[type="radio"]') ?? []);
+
+    if (controls && status && choices.length) {
+      controls.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
+        button.addEventListener('click', () => {
+          const current = choices.findIndex(choice => choice.checked);
+          const step = Number(button.dataset.step);
+          const next = choices[(current + step + choices.length) % choices.length];
+          next.checked = true;
+          const title = document.getElementById(next.getAttribute('aria-labelledby') ?? '')?.textContent;
+          const description = document.getElementById(next.getAttribute('aria-describedby') ?? '')?.textContent;
+          status.textContent = [title, description].filter(Boolean).join('. ');
+        });
+      });
+      controls.hidden = false;
+    }
+  });
+</script>
+
+<style>
+  .controls {
+    display: flex;
+    justify-content: flex-end;
+    gap: .45rem;
+    margin-bottom: .75rem;
+  }
+
+  .controls[hidden] { display: none; }
+  .controls button {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: .4rem;
+    border: 1px solid #a3907c;
+    background: transparent;
+    color: #49392f;
+    cursor: pointer;
+    font: 1.2rem/1 var(--sans);
+  }
+
+  .controls button:hover { color: #fff2e3; background: #49392f; border-color: #49392f; }
+  .controls button:focus-visible { outline: 2px solid #87382d; outline-offset: 3px; }
+
+  fieldset { min-inline-size: 0; padding: 0; margin: 0; border: 0; }
+
+  .visually-hidden, input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .gallery {
+    display: grid;
+    grid-template-columns:
+      minmax(0, var(--insurance, 1fr)) minmax(0, var(--franchise, 1fr))
+      minmax(0, var(--seafood, 1fr)) minmax(0, var(--veterans, 1fr));
+    grid-template-rows: clamp(17rem, 31vw, 27rem);
+    gap: clamp(.35rem, 1vw, .9rem);
+  }
+
+  .gallery:has(.panel--insurance input:checked) { --insurance: 4.6fr; }
+  .gallery:has(.panel--franchise input:checked) { --franchise: 4.6fr; }
+  .gallery:has(.panel--seafood input:checked) { --seafood: 4.6fr; }
+  .gallery:has(.panel--veterans input:checked) { --veterans: 4.6fr; }
+
+  .panel { position: relative; min-inline-size: 0; }
+  .panel label {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-items: end;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--field, #2c2f27);
+    color: #fff2e3;
+    cursor: pointer;
+  }
+
+  .panel img {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: var(--crop, center);
+  }
+
+  .panel--insurance { --crop: 50% 0%; --preview-crop: 37% 0%; --field: #d7d6d1; }
+  .panel--franchise { --crop: 48% 62%; --preview-crop: 68% 54%; --field: #3b4439; }
+  .panel--seafood { --crop: 51% 32%; --preview-crop: 66% 48%; --field: #144448; }
+  .panel--veterans { --crop: 60% 51%; --preview-crop: 65% 46%; --field: #444137; }
+
+  .panel:not(:has(input:checked)) img {
+    object-position: var(--preview-crop);
+    filter: brightness(.79);
+  }
+
+  .panel:not(:has(input:checked)) label:hover img { filter: brightness(.98); }
+  .panel input:focus-visible + label { outline: 2px solid #fff2e3; outline-offset: -5px; box-shadow: 0 0 0 2px #87382d; }
+
+  .descriptions { margin-top: clamp(.8rem, 2vw, 1.45rem); }
+  .project-details { display: none; }
+  .project-details h3 {
+    font: var(--regular) clamp(1.35rem, 2.75vw, 2.7rem)/1.08 var(--serif);
+    letter-spacing: -.025em;
+  }
+  .project-details p {
+    margin-top: .35rem;
+    max-inline-size: 62ch;
+    color: #554137;
+    font-size: clamp(1rem, 1.55vw, 1.2rem);
+  }
+
+  .work-feature:has(.panel--insurance input:checked) .description--insurance,
+  .work-feature:has(.panel--franchise input:checked) .description--franchise,
+  .work-feature:has(.panel--seafood input:checked) .description--seafood,
+  .work-feature:has(.panel--veterans input:checked) .description--veterans { display: block; }
+
+  @media (max-width: 46rem) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-rows: clamp(12rem, 53vw, 19rem) clamp(3.15rem, 15vw, 5.25rem);
+    }
+    .panel:has(input:checked) { grid-area: 1 / 1 / 2 / -1; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .panel img { transition: filter 200ms ease; }
+  }
+
+  @media (min-width: 46.01rem) and (prefers-reduced-motion: no-preference) {
+    .gallery { transition: grid-template-columns 380ms cubic-bezier(.25, .72, .25, 1); }
+  }
+
+  .work-feature--bleed .gallery {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: clamp(16rem, 32vw, 28rem) auto;
+    column-gap: clamp(.65rem, 2vw, 1.75rem);
+    transition: none;
+  }
+
+  .work-feature--bleed .panel { display: contents; }
+
+  .work-feature--bleed .panel label {
+    grid-row: 2;
+    display: block;
+    height: auto;
+    min-height: 2.75rem;
+    padding: .72rem 0 .5rem;
+    box-sizing: border-box;
+    background: transparent;
+    border-top: 1px solid #a3907c;
+    color: #5b4739;
+    font: var(--regular) clamp(1rem, 1.65vw, 1.45rem)/1.16 var(--serif);
+  }
+
+  .work-feature--bleed .panel input:checked + label {
+    border-top: 2px solid #87382d;
+    padding-top: calc(.72rem - 1px);
+    color: #87382d;
+    font-weight: var(--semibold);
+  }
+
+  .work-feature--bleed .panel label:hover { text-decoration: underline; text-underline-offset: .2em; }
+  .work-feature--bleed .panel input:focus-visible + label {
+    outline: 2px solid #87382d;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+
+  .single-image {
+    display: none;
+    grid-area: 1 / 1 / 2 / -1;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: var(--field, #2c2f27);
+    margin-inline-end: calc((100% - 100cqw) / 2);
+  }
+
+  .panel:has(input:checked) .single-image { display: block; }
+
+  @media (max-width: 46rem) {
+    .work-feature--bleed .gallery {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: clamp(12rem, 54vw, 18rem) auto auto;
+    }
+
+    .work-feature--bleed .panel label { grid-row: auto; }
+  }
+</style>

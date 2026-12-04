@@ -1,0 +1,148 @@
+<div class="atmosphere" aria-hidden="true">
+  <canvas data-playground-stars></canvas>
+</div>
+
+<script>
+  const canvas = document.querySelector<HTMLCanvasElement>('[data-playground-stars]');
+  const context = canvas?.getContext('2d');
+
+  if (canvas && context) {
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const cycle = 2 * Math.PI;
+    const wrap = (value: number) => (value + 1) % 1;
+    // Retain the production hero's density and drift, with the clearest sky on the right.
+    const stars = Array.from({ length: 96 }, () => {
+      const x = Math.random();
+      return {
+        x,
+        y: Math.random(),
+        radius: .24 + Math.random() * 1.44,
+        opacity: (.12 + Math.random() * .8) * (.52 + x * .38),
+        dx: (Math.random() - .5) * .01,
+        dy: (Math.random() - .5) * .01,
+        twinkle: Math.random() < .2 ? .24 + Math.random() * .18 : 0,
+        phase: Math.random() * cycle,
+        frequency: .0007 + Math.random() * .0007,
+      };
+    });
+
+    let width = 0;
+    let height = 0;
+    let visible = false;
+    let frame: number | undefined;
+    let previousTime = 0;
+    let nextMeteor = 0;
+    let meteor: { x: number; y: number; dx: number; dy: number; age: number; lifetime: number } | undefined;
+
+    const paint = (time = 0, steps = 0) => {
+      context.clearRect(0, 0, width, height);
+      for (const star of stars) {
+        star.x = wrap(star.x + star.dx * steps / width);
+        star.y = wrap(star.y + star.dy * steps / height);
+        const twinkle = time ? Math.sin(time * star.frequency + star.phase) * star.twinkle : 0;
+        context.fillStyle = `rgba(231, 235, 242, ${star.opacity * (1 + twinkle)})`;
+        context.beginPath();
+        context.arc(star.x * width, star.y * height, star.radius * (1 + twinkle * .16), 0, cycle);
+        context.fill();
+      }
+
+      if (!time) return;
+      if (!meteor && time >= nextMeteor) {
+        const direction = Math.random() < .5 ? -1 : 1;
+        meteor = {
+          x: width * (.64 + Math.random() * .31),
+          y: height * (.11 + Math.random() * .24),
+          dx: direction * (2.2 + Math.random() * 1.1),
+          dy: .8 + Math.random() * .9,
+          age: 0,
+          lifetime: 68 + Math.random() * 36,
+        };
+        nextMeteor = time + 8500 + Math.random() * 6000;
+      }
+
+      if (!meteor) return;
+      meteor.age += steps;
+      if (meteor.age >= meteor.lifetime) {
+        meteor = undefined;
+        return;
+      }
+      meteor.x += meteor.dx * steps;
+      meteor.y += meteor.dy * steps;
+
+      const tailX = meteor.x - meteor.dx * 9;
+      const tailY = meteor.y - meteor.dy * 9;
+      const alpha = .52 * Math.sin(Math.PI * meteor.age / meteor.lifetime);
+      const trail = context.createLinearGradient(tailX, tailY, meteor.x, meteor.y);
+      trail.addColorStop(0, 'rgba(231, 235, 242, 0)');
+      trail.addColorStop(1, `rgba(231, 235, 242, ${alpha})`);
+      context.strokeStyle = trail;
+      context.lineWidth = 1.2;
+      context.beginPath();
+      context.moveTo(tailX, tailY);
+      context.lineTo(meteor.x, meteor.y);
+      context.stroke();
+    };
+
+    const resize = () => {
+      const bounds = canvas.getBoundingClientRect();
+      width = Math.max(1, bounds.width);
+      height = Math.max(1, bounds.height);
+      const ratio = Math.min(devicePixelRatio || 1, 2);
+      canvas.width = Math.ceil(width * ratio);
+      canvas.height = Math.ceil(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      paint();
+    };
+
+    const animate = (time: number) => {
+      const steps = Math.min(3, (time - previousTime) / (1000 / 60));
+      previousTime = time;
+      paint(time, steps);
+      frame = requestAnimationFrame(animate);
+    };
+
+    const syncMotion = () => {
+      if (visible && !document.hidden && !reducedMotion.matches) {
+        if (frame === undefined) {
+          previousTime = performance.now();
+          nextMeteor = previousTime + 3800 + Math.random() * 2000;
+          frame = requestAnimationFrame(animate);
+        }
+        return;
+      }
+
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      frame = undefined;
+      meteor = undefined;
+      paint();
+    };
+
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncMotion();
+    }).observe(canvas);
+    reducedMotion.addEventListener('change', syncMotion);
+    document.addEventListener('visibilitychange', syncMotion);
+  }
+</script>
+
+<style>
+  .atmosphere {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 82% 32%, rgb(109 141 195 / .11), transparent 59%),
+      linear-gradient(180deg, transparent 58%, rgb(3 7 14 / .37));
+  }
+
+  canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    mask-image: linear-gradient(180deg, #000 0%, #000 73%, rgb(0 0 0 / .33) 100%);
+  }
+</style>

@@ -1,0 +1,28 @@
+---
+import ExplorationEntry from '../../../components/playground/swiss/ExplorationEntry.astro';
+import { explorations } from '../../../components/playground/swiss/explorations';
+import { base } from '../../../components/playground/variations/content';
+import '../../../components/playground/swiss/swiss.css';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <title>Explorations — Dan Malarkey</title>
+  </head>
+  <body class="swiss">
+    <main class="explorations explorations-index interval" aria-labelledby="explorations-title">
+      <div class="grid">
+        <header class="explorations-heading subgrid">
+          <h1 id="explorations-title">Explorations</h1>
+          <a href={`${base}playground/swiss/#explorations`}><span aria-hidden="true">←</span> <span class="rising-link">Back to Swiss</span></a>
+        </header>
+        {explorations.map(entry => <ExplorationEntry entry={entry} heading="h2" />)}
+      </div>
+    </main>
+  </body>
+</html>

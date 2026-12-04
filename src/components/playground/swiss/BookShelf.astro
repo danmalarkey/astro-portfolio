@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import { shelfBooks } from './shelf-books';
+---
+
+<section class="shelf interval" id="on-the-shelf" aria-labelledby="shelf-title">
+  <div class="grid">
+    <h2 class="shelf-heading" id="shelf-title">On the shelf</h2>
+    <ul class="shelf-books subgrid" role="list">
+      {shelfBooks.map((book, index) => (
+        <li class="shelf-book">
+          <div class="shelf-cover" style={`--shelf-cover-delay: ${index * 75}ms`}>
+            {book.cover ? (
+              <Image src={book.cover} alt="" widths={[180, 320, 480, 640]}
+                sizes="(max-width: 43.75rem) 43vw, (max-width: 92rem) 22vw, 20rem" loading="lazy" />
+            ) : (
+              <span class="shelf-cover-placeholder" aria-hidden="true"></span>
+            )}
+          </div>
+          <h3>{book.title}</h3>
+          <p>{book.authors}</p>
+          {book.status && <p>{book.status}</p>}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

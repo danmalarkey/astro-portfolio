@@ -1,0 +1,46 @@
+---
+type DotState = 1 | 2 | 3 | 4;
+
+interface Props {
+  class?: string;
+  matrix: readonly (readonly DotState[])[];
+  hoverOrder?: readonly (readonly [row: number, column: number])[];
+}
+
+const { class: className, matrix, hoverOrder = [] } = Astro.props;
+const hoverSteps = new Map(hoverOrder.map(([row, column], step) => [`${row}:${column}`, step] as const));
+const formation = matrix.flat().filter(state => state > 1);
+const mediumCount = formation.filter(state => state === 2).length;
+let mediumStep = 0;
+const muted = '#999D93';
+const states = {
+  1: { radius: 5, fill: muted },
+  2: { radius: 10, fill: muted },
+  3: { radius: 15.5, fill: '#20241D' },
+  4: { radius: 15.5, fill: 'var(--oxide-red, #C44A35)' },
+};
+---
+
+<svg class={className} viewBox="0 0 172 172" width="172" height="172" aria-hidden="true" focusable="false"
+  style={`--dot-muted: ${muted}; --dot-formation-steps: ${Math.max(1, formation.length - 1)}`}>
+  {matrix.map((row, rowIndex) => row.map((state, columnIndex) => {
+    const rowNumber = rowIndex + 1;
+    const columnNumber = columnIndex + 1;
+    const step = state < 3 ? undefined : hoverSteps.get(`${rowNumber}:${columnNumber}`);
+    const { radius, fill } = states[state];
+    const formationStep = state === 2 ? mediumStep++ : mediumCount + (step ?? 0);
+
+    return (
+      <circle
+        cx={16 + 35 * columnIndex}
+        cy={16 + 35 * rowIndex}
+        r={radius}
+        fill={fill}
+        data-row={rowNumber}
+        data-column={columnNumber}
+        class:list={[state > 1 && 'dot-matrix-formation', step !== undefined && 'dot-matrix-active']}
+        style={state > 1 ? `--dot-radius: ${radius}px; --dot-fill: ${fill}; --dot-formation-step: ${formationStep};${step === undefined ? '' : ` --dot-step: ${step}`}` : undefined}
+      />
+    );
+  }))}
+</svg>

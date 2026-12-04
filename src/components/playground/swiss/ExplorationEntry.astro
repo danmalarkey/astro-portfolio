@@ -1,0 +1,32 @@
+---
+import LinkArrow from './LinkArrow.astro';
+import type { Exploration } from './explorations';
+
+interface Props {
+  entry: Exploration;
+  heading?: 'h2' | 'h3';
+}
+
+const { entry, heading: Heading = 'h3' } = Astro.props;
+const linkLabel = entry.linkLabel ? `${entry.title} — ${entry.linkLabel}` : undefined;
+---
+
+<article class:list={['exploration-entry', 'subgrid', entry.image && 'exploration-entry--illustrated']}>
+  <a class="exploration-entry-link subgrid" href={entry.href} aria-label={linkLabel}>
+    {entry.image && <div class="exploration-image"><img {...entry.image} loading="lazy" decoding="async" /></div>}
+    <div class="exploration-copy subgrid">
+      <div class="exploration-meta">
+        <p class="exploration-category">{entry.classification}</p>
+        {!entry.image && entry.details && <div class="exploration-details">{entry.details.map(detail => <p>{detail}</p>)}</div>}
+      </div>
+      <div class="exploration-content">
+        <Heading class="exploration-title">
+          <span><span class="rising-link">{entry.title}</span></span>
+          <LinkArrow class="exploration-arrow" destination={entry.destination} />
+        </Heading>
+        {entry.description && <p class="exploration-description">{entry.description}</p>}
+        {entry.image && entry.details && <div class="exploration-details">{entry.details.map(detail => <p>{detail}</p>)}</div>}
+      </div>
+    </div>
+  </a>
+</article>

@@ -1,0 +1,17 @@
+---
+const googleTagId = import.meta.env.PROD
+  ? import.meta.env.PUBLIC_GOOGLE_TAG_ID?.trim()
+  : undefined;
+---
+
+{googleTagId && (
+  <>
+    <script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
+    <script is:inline define:vars={{ googleTagId }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', googleTagId);
+    </script>
+  </>
+)}

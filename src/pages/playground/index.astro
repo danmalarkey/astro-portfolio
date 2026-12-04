@@ -1,0 +1,440 @@
+---
+import '../../components/playground/fonts.css';
+import Starfield from '../../components/playground/Starfield.astro';
+import VariationSwitcher from '../../components/playground/VariationSwitcher.astro';
+
+const hasHeroGraphic = Astro.slots.has('hero-graphic');
+
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+const mark = `${base}images/brand/d-logo-halfmoon.svg`;
+const about = `${base}about/`;
+const navigation = [
+  { label: 'Perspectives', href: '#perspectives' },
+  { label: 'Explorations', href: '#explorations' },
+  { label: 'Work', href: '#work' },
+  { label: 'On the Shelf', href: '#shelf' },
+  { label: 'About', href: about },
+  { label: 'Connect', href: '#connect' },
+];
+const principles = [
+  { title: 'Start with human activity.', excerpt: 'Strong product decisions start with what people are trying to do.' },
+  { title: 'Rigor is responsibility.', excerpt: 'Craft matters, but rigor is larger than polish.' },
+  { title: 'AI needs direction.', excerpt: 'AI does not remove the need for design judgment.' },
+];
+const organizations = [
+  { name: 'Availity', image: 'availity-logo.svg' },
+  { name: 'VyStar', image: 'logo-vystar-blue.svg' },
+  { name: 'Regency Centers', image: 'regency-centers.svg' },
+  { name: 'Beeline', image: 'beeline-logo-vector.svg' },
+];
+const work = [
+  { title: 'Regulated insurance', summary: 'Connecting agents, members, and underwriting through shared operations.' },
+  { title: 'Franchise operations', summary: 'Designing around the work of managing commercial fence projects.' },
+  { title: 'Seafood supply chain', summary: 'Supporting complex production and distribution activities through software.' },
+  { title: 'Veteran services data', summary: 'Making sensitive intake and data management more usable.' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Dan Malarkey’s personal site on design leadership, original thinking, and independent product development." />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <title>Dan Malarkey — Playground</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    {!hasHeroGraphic && <VariationSwitcher current="baseline" />}
+    <header class="masthead night" id="top">
+      <div class="wrap masthead-layout">
+        <a class="identity" href="#top">
+          <img src={mark} alt="" width="14" height="26" />
+          Dan Malarkey
+        </a>
+        <nav aria-label="Primary">
+          <ul>
+            {navigation.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <section class="hero night" aria-labelledby="hero-title">
+        <Starfield />
+        <div class="wrap hero-layout">
+          <p class="label edition-label">Chief Product Designer at feature[23]</p>
+          <div class:list={['hero-composition', hasHeroGraphic && 'hero-composition--graphic']}>
+            <h1 id="hero-title">Clarity &amp; vision for teams in motion.</h1>
+            {hasHeroGraphic && <div class="hero-orbit"><slot name="hero-graphic" /></div>}
+          </div>
+          <div class="hero-note editorial-grid">
+            <p><strong>Design leadership</strong><br /><span class="muted">Product · Business · Technology</span></p>
+            <p class="lead">The decisions that shape a business, its products, and the organization behind them? That’s me. I set direction, focus investment, and build the conditions for teams to deliver what’s next.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="perspectives" aria-labelledby="perspectives-title">
+        <div class="wrap">
+          <header class="section-heading perspectives-heading editorial-grid">
+            <h2 id="perspectives-title">Perspectives.</h2>
+            <p class="lead">On business, design, technology, and human activity.</p>
+          </header>
+          <article class="feature editorial-grid">
+            <div>
+              <p class="label edition-label">Design principles</p>
+              <h3 class="serif">Make the model visible.</h3>
+            </div>
+            <p class="lead">Every product carries an underlying model: the business goal, the people involved, the activity being supported, the rules of the system, and the decisions that shape behavior.</p>
+          </article>
+          <ul class="editorial-list principles">
+            {principles.map(({ title, excerpt }) => (
+              <li class="editorial-grid"><h3>{title}</h3><p>{excerpt}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="section leadership" aria-labelledby="leadership-title">
+        <div class="wrap">
+          <header class="section-heading split">
+            <h2 class="label" id="leadership-title">Leadership in practice</h2>
+            <p class="statement">I’ve spent my career leading organizations through the decisions that matter most.</p>
+          </header>
+          <div class="split practice">
+            <p class="milestone">17+ <span>years across product and design</span></p>
+            <p class="lead">I’m Chief Product Designer at <a href="https://www.feature23.com/">feature[23]</a>, where I’ve helped shape product direction and design practice for 14 years. My work connects business goals and the activities people perform with product behavior and delivery decisions.</p>
+          </div>
+          <ul class="organizations" aria-label="Organizations supported">
+            {organizations.map(({ name, image }) => (
+              <li><img src={`${base}images/case-logos/${image}`} alt={name} width="140" height="40" loading="lazy" decoding="async" /></li>
+            ))}
+          </ul>
+          <article class="recognition split">
+            <p class="label">Fast Company interview</p>
+            <div>
+              <h3><a href="https://apple.news/AKwMKJWsZTmujmSGPZEN_rg">Figma’s Fight for Survival</a></h3>
+              <p class="muted">By Clive Thompson · Winter 2026/2027</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section night explorations" id="explorations" aria-labelledby="explorations-title">
+        <div class="wrap">
+          <header class="section-heading"><h2 id="explorations-title">Explorations.</h2></header>
+          <article>
+            <div class="split catalist-copy">
+              <h3>Catalist</h3>
+              <div>
+                <p class="lead">Catalist is my personal product: one private catalog for the books, music, tools, technology, and other things people own.</p>
+                <p class="muted">Product strategy, design, development, and operation</p>
+                <a href="https://www.usecatalist.com/?utm_source=danmalarkey.com&amp;utm_medium=referral&amp;utm_campaign=portfolio">Visit Catalist</a>
+              </div>
+            </div>
+            <img class="product-image" src={`${base}images/catalist/music-collection-desktop.webp`} width="2497" height="1440" loading="lazy" decoding="async" alt="Catalist’s music catalog with album artwork, collection filters, and a selected record’s details." />
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="work" aria-labelledby="work-title">
+        <div class="wrap">
+          <header class="section-heading">
+            <h2 id="work-title">Selected work.</h2>
+            <p class="lead">Collaborative product design and design leadership through feature[23].</p>
+          </header>
+          <ul class="editorial-list">
+            {work.map(({ title, summary }) => (
+              <li class="split"><h3>{title}</h3><p>{summary}</p></li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section class="section shelf" id="shelf" aria-labelledby="shelf-title">
+        <div class="wrap">
+          <header class="section-heading split shelf-heading">
+            <h2 id="shelf-title" class="serif">On the Shelf.</h2>
+            <p class="lead">Books, ideas, and the conversations they open up.</p>
+          </header>
+        </div>
+      </section>
+    </main>
+
+    <footer class="section night" id="connect" aria-labelledby="connect-title">
+      <div class="wrap">
+        <div class="section-heading split">
+          <div>
+            <h2 id="connect-title">Connect.</h2>
+            <p class="lead">Let’s stay in touch.</p>
+          </div>
+          <ul class="contact">
+            <li><a href="mailto:hello@danmalarkey.com">hello@danmalarkey.com</a></li>
+            <li><a href="https://www.linkedin.com/in/danmalarkey/">LinkedIn</a></li>
+          </ul>
+        </div>
+        <div class="footer-bar masthead-layout">
+          <a class="identity" href="#top">
+            <img src={mark} alt="" width="14" height="26" />
+            Dan Malarkey
+          </a>
+          <nav aria-label="Footer">
+            <ul>
+              {navigation.filter(({ href }) => href !== '#connect').map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+            </ul>
+          </nav>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  body {
+    --midnight: #090e18;
+    --paper: #efeee8;
+    --ink: #191b1d;
+    --night-text: #edeef1;
+    --vermilion: #ba3926;
+    --soft-vermilion: #d97960;
+    --light-rule: #bcbeb5;
+    --support-light: #595d55;
+    --support-dark: #adb4c5;
+    --light: 280;
+    --regular: 400;
+    --medium: 500;
+    --semibold: 600;
+    --text: var(--ink);
+    --support: var(--support-light);
+    --rule: var(--light-rule);
+    --signal: var(--vermilion);
+    --serif: 'Newsreader', Georgia, serif;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --column-gap: clamp(1.5rem, 5vw, 5rem);
+    --section-space: clamp(3.5rem, 7vw, 7rem);
+    --section-title: clamp(2.65rem, 6.1vw, 5.75rem);
+    --display-tracking: -.035em;
+    background: var(--paper);
+    color: var(--text);
+    font: 1rem/1.55 'Geist', system-ui, sans-serif;
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .night {
+    --text: var(--night-text);
+    --support: var(--support-dark);
+    --rule: #424953;
+    --signal: var(--soft-vermilion);
+    background: var(--midnight);
+    color: var(--text);
+  }
+
+  h1, h2, h3, p, ul { margin: 0; }
+  ul { padding: 0; list-style: none; }
+  h1, h2, h3 { font-weight: var(--medium); }
+  p + p { margin-top: .6rem; }
+  strong { font-weight: var(--semibold); }
+  a { color: inherit; text-underline-offset: .24em; }
+  a:hover { text-decoration-thickness: .12em; }
+  :focus-visible { outline: .125rem solid var(--signal); outline-offset: .25rem; }
+  .muted, .label { color: var(--support); }
+  .label {
+    font: .8125rem/1.45 ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    letter-spacing: .075em;
+    text-transform: uppercase;
+  }
+
+  .edition-label {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  .edition-label::before {
+    content: '';
+    flex: 0 0 1.5rem;
+    border-top: 2px solid var(--signal);
+  }
+
+  .wrap { width: min(78rem, 100% - 2 * var(--gutter)); margin-inline: auto; }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+    gap: var(--column-gap);
+  }
+
+  .skip {
+    position: absolute;
+    z-index: 1;
+    inset: .75rem auto auto .75rem;
+    padding: .6rem 1rem;
+    color: var(--ink);
+    background: var(--paper);
+    transform: translateY(-200%);
+  }
+  .skip:focus { transform: none; }
+
+  .masthead { border-bottom: 1px solid var(--rule); }
+  .masthead-layout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .25rem 2rem;
+    padding-block: .8rem;
+  }
+  .identity, nav a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration: none; }
+  .identity { gap: .65rem; font-weight: var(--semibold); white-space: nowrap; }
+  .identity img { display: block; }
+  nav ul { display: flex; flex-wrap: wrap; column-gap: clamp(1rem, 2.1vw, 2rem); }
+  nav a { font-size: .875rem; }
+  nav a:hover, .identity:hover { text-decoration: underline; }
+
+  .hero { position: relative; }
+  .hero-layout {
+    position: relative;
+    padding-block: clamp(2.4rem, 4.5vw, 4.5rem) clamp(3rem, 6vw, 5.75rem);
+  }
+
+  .hero-composition {
+    padding-block: clamp(3.2rem, 8vw, 7.5rem) clamp(2.75rem, 6vw, 5.75rem);
+  }
+
+  h1 {
+    max-inline-size: 16ch;
+    font-size: clamp(3rem, 8.4vw, 7.65rem);
+    font-weight: var(--light);
+    line-height: 1.005;
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+  }
+
+  .hero-composition--graphic {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+    gap: var(--column-gap);
+    align-items: center;
+    padding-block: clamp(2rem, 4vw, 3.75rem);
+  }
+
+  .hero-composition--graphic h1 {
+    max-inline-size: 11ch;
+    font-size: clamp(3rem, 7.8vw, 7.25rem);
+  }
+
+  .hero-orbit { width: min(100%, 32rem); justify-self: end; }
+
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    column-gap: var(--column-gap);
+  }
+
+  .hero-note {
+    border-top: 1px solid var(--rule);
+    padding-top: clamp(1.25rem, 2.3vw, 2rem);
+    align-items: start;
+  }
+
+  .hero-note > :first-child { font-size: .9375rem; }
+  .lead { font-size: clamp(1rem, .92rem + .4vw, 1.25rem); max-width: 56ch; text-wrap: pretty; }
+  .hero-note .lead { color: var(--support); max-inline-size: 44ch; }
+
+  .section { padding-block: var(--section-space); }
+  .section-heading { padding-top: 1.25rem; border-top: 1px solid var(--rule); }
+  .section-heading > p:not(.statement), .section-heading > div > p { margin-top: .85rem; }
+
+  .section-heading h2:not(.label) {
+    font-size: var(--section-title);
+    font-weight: var(--regular);
+    line-height: 1.025;
+    letter-spacing: var(--display-tracking);
+  }
+
+  .perspectives-heading { align-items: baseline; }
+  .perspectives-heading > p:not(.statement) { margin-top: 0; }
+  .perspectives-heading .lead { max-inline-size: 28ch; color: var(--support); }
+
+  .feature {
+    align-items: end;
+    padding-top: clamp(1.4rem, 2.7vw, 2.25rem);
+    margin-block: clamp(3rem, 7vw, 6.5rem) clamp(2.4rem, 5.5vw, 5rem);
+    border-top: 1px solid var(--rule);
+  }
+
+  .serif { font-family: var(--serif); font-weight: var(--regular); }
+
+  .feature h3 {
+    max-inline-size: 13ch;
+    margin-top: clamp(1.1rem, 2vw, 1.65rem);
+    font-size: clamp(3.3rem, 7.4vw, 7.65rem);
+    line-height: .92;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+
+  .feature .lead { max-inline-size: 42ch; }
+
+  .editorial-list { margin-top: clamp(1.75rem, 4vw, 3.25rem); }
+  .editorial-list li { border-top: 1px solid var(--rule); padding-block: 1.25rem; align-items: baseline; }
+  .editorial-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .editorial-list h3, .recognition h3 { font-size: clamp(1.25rem, 2vw, 1.75rem); line-height: 1.18; letter-spacing: -.035em; }
+  .editorial-list p { color: var(--support); }
+  .principles h3 { font-weight: var(--regular); letter-spacing: -.02em; }
+
+  .leadership { background: #e5e6df; --rule: #afb3a8; }
+  .statement {
+    max-width: 24ch;
+    font-size: clamp(2rem, 4vw, 4.1rem);
+    letter-spacing: var(--display-tracking);
+    line-height: 1.08;
+  }
+  .practice { align-items: start; margin-top: clamp(2rem, 4vw, 4rem); }
+  .milestone { font-size: clamp(2.75rem, 5vw, 5.25rem); letter-spacing: var(--display-tracking); line-height: .98; }
+  .milestone span { display: block; margin-top: .65rem; color: var(--support); font-size: .9375rem; letter-spacing: 0; line-height: 1.5; }
+  .organizations {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: center;
+    gap: 1.5rem;
+    margin-block: clamp(2rem, 5vw, 4.5rem);
+  }
+  .organizations img { display: block; width: min(100%, 8.75rem); object-fit: contain; filter: brightness(0); opacity: .72; }
+  .recognition { border-block: 1px solid var(--rule); padding-block: 1.4rem; align-items: baseline; }
+  .recognition h3 { margin-bottom: .45rem; }
+
+  .catalist-copy { margin-block: clamp(2rem, 4vw, 3.5rem) 1.75rem; }
+  .catalist-copy h3 { font-size: clamp(2rem, 4vw, 4rem); letter-spacing: var(--display-tracking); line-height: 1; }
+  .catalist-copy a { display: inline-block; margin-top: 1rem; padding-block: .4rem; }
+  .product-image { display: block; width: 100%; height: auto; }
+
+  .shelf { background: #f4ebde; }
+  .shelf-heading { align-items: end; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); }
+  .contact a { display: inline-block; padding-block: .45rem; overflow-wrap: anywhere; }
+  .footer-bar { border-top: 1px solid var(--rule); margin-top: clamp(2rem, 4vw, 4rem); }
+  footer.section { padding-bottom: 1.5rem; }
+
+  @media (max-width: 44rem) {
+    .split, .editorial-grid { grid-template-columns: minmax(0, 1fr); gap: .85rem; }
+    .feature { gap: 1.25rem; }
+    .masthead-layout { padding-block: .6rem; }
+    .practice, .catalist-copy, .section-heading.split { gap: 1.2rem; }
+    .hero-note { gap: 1.1rem; }
+    .hero-note .lead { max-inline-size: 48ch; }
+  }
+
+  @media (max-width: 38rem) {
+    .hero-composition { padding-block: 3.2rem 2.55rem; }
+    .hero-composition--graphic { grid-template-columns: minmax(0, 1fr); gap: .35rem; padding-block: 2.35rem 1rem; }
+    h1, .hero-composition--graphic h1 { font-size: clamp(2.65rem, 12.2vw, 4.6rem); }
+    h1 { max-inline-size: 13ch; }
+    .hero-orbit { width: min(68%, 13.5rem); }
+    .organizations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    nav ul { column-gap: 1.15rem; }
+  }
+</style>

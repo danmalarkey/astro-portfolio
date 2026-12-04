@@ -1,0 +1,49 @@
+---
+import EditorialFeatures from './EditorialFeatures.astro';
+import { headline, position, introduction } from './content';
+---
+
+<section class="hero frame" aria-labelledby="hero-title">
+  <div class="identity-statement">
+    <p class="position">{position}</p>
+    <h1 id="hero-title">{headline}</h1>
+  </div>
+  <p class="intro">{introduction}</p>
+</section>
+
+<EditorialFeatures />
+
+<style>
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr);
+    gap: clamp(1.25rem, 4vw, 4.5rem);
+    align-items: end;
+    padding-block: clamp(2.5rem, 6.25vw, 5.75rem) clamp(2.7rem, 7vw, 6rem);
+  }
+  .position {
+    color: #665545;
+    font: .8125rem/1.45 var(--mono);
+  }
+  h1 {
+    max-inline-size: 16ch;
+    margin-top: 1rem;
+    font: var(--regular) clamp(3.5rem, 7.15vw, 7.25rem)/.91 var(--serif);
+    letter-spacing: -.047em;
+    text-wrap: balance;
+  }
+  .intro {
+    padding-left: clamp(1rem, 2vw, 2rem);
+    border-left: 1px solid #927e6b;
+    max-inline-size: 37ch;
+    color: #554137;
+    font-size: clamp(1rem, 1.55vw, 1.15rem);
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+  @media (max-width: 48rem) {
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    h1 { font-size: clamp(3.05rem, 10vw, 5.25rem); }
+    .intro { margin-top: .55rem; }
+  }
+</style>

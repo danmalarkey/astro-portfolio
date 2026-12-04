@@ -1,0 +1,57 @@
+---
+import { base } from './content';
+
+const links = [
+  { title: 'Selected Work', href: '#work' },
+  { title: 'Explorations', href: '#explorations' },
+  { title: 'About', href: `${base}about/` },
+];
+---
+
+<footer class="editorial-footer" id="connect" aria-labelledby="connect-title">
+  <div class="frame">
+    <div class="contact">
+      <h2 id="connect-title">Connect</h2>
+      <div class="contact-links">
+        <a href="mailto:hello@danmalarkey.com">hello@danmalarkey.com</a>
+        <a href="https://www.linkedin.com/in/danmalarkey/">LinkedIn</a>
+      </div>
+    </div>
+    <div class="footer-rail">
+      <a class="signature" href="#top">
+        <img src={`${base}images/brand/d-logo-halfmoon.svg`} alt="" width="12" height="24" />
+        Dan Malarkey
+      </a>
+      <nav aria-label="Footer">
+        {links.map(({ title, href }) => <a href={href}>{title}</a>)}
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .editorial-footer { background: #211c1a; color: #f3ecde; padding-block: clamp(1.8rem, 4vw, 3.4rem) .95rem; }
+
+  .contact {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .75rem 2rem;
+    padding-bottom: clamp(1.3rem, 2.7vw, 2.45rem);
+  }
+
+  h2 {
+    font: var(--regular) clamp(2.4rem, 4.25vw, 4.2rem)/.97 var(--serif);
+    letter-spacing: -.046em;
+  }
+
+  .contact-links { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem, 3vw, 2.5rem); }
+  a { display: inline-flex; min-height: 2.75rem; align-items: center; }
+  .footer-rail, nav { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.25rem; }
+  .footer-rail { justify-content: space-between; border-top: 1px solid #6d5e55; padding-top: .8rem; }
+  .footer-rail a { text-decoration: none; font-size: .875rem; }
+  .footer-rail a:hover, .footer-rail a:focus-visible { text-decoration: underline; }
+  .footer-rail .signature { gap: .6rem; font: var(--regular) clamp(1.35rem, 2vw, 1.8rem)/1 var(--serif); }
+  .signature img { width: .5rem; height: 1rem; }
+</style>

@@ -1,0 +1,247 @@
+---
+import { Image } from 'astro:assets';
+import { projects } from './home-content';
+const featuredProjects = projects.filter(project => project.featured);
+---
+
+<div class="work-feature" data-work-rotation>
+  <svg class="line-mask" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <clipPath id="work-statement-mask" />
+      <clipPath id="work-details-mask" />
+    </defs>
+  </svg>
+  <header class="work-header grid">
+    <h2 class="work-title" id="work-title">Different organizations. Different journeys. Tied to priorities that matter across the business.</h2>
+    <button class="work-rotation-control" type="button" aria-controls="work-gallery" hidden>Pause projects</button>
+  </header>
+  <div class="work-gallery grid" id="work-gallery">
+    <div class="work-index subgrid" role="radiogroup" aria-label="Selected work projects">
+      {featuredProjects.map(({ name, kicker }, index) => {
+        return (
+          <label class="work-index-option project-industry">
+            <input
+              type="radio"
+              name="swiss-selected-work"
+              value={name}
+              aria-controls={`swiss-work-image-${name} swiss-work-caption-${name}`}
+              autocomplete="off"
+              checked={index === 0}
+            />
+            {kicker}
+            <span class="work-index-progress" aria-hidden="true"></span>
+          </label>
+        );
+      })}
+    </div>
+    {featuredProjects.map(project => {
+      const { name, visual: { image, alt, position } } = project;
+      return (
+        <article class="work-project subgrid" data-work-project={name} aria-labelledby={`swiss-work-${name}`}>
+          <div class:list={['work-image', `work-image--${name}`]} id={`swiss-work-image-${name}`}
+            style={position ? `--project-focal-point: ${position}` : undefined}>
+            {'format' in image ? (
+              <Image
+                src={image}
+                alt={alt}
+                widths={[360, 640, 960, 1280, 1600]}
+                sizes="(max-width: 43.75rem) 90vw, (max-width: 92rem) 95vw, calc((100vw + 83rem) / 2)"
+                loading="lazy"
+              />
+            ) : (
+              <img {...image} alt={alt} loading="lazy" decoding="async" />
+            )}
+          </div>
+          <div class="work-caption subgrid" id={`swiss-work-caption-${name}`}>
+            <p class="work-project-industry project-industry">{project.kicker}</p>
+            <div class="work-statement">
+              <h3 id={`swiss-work-${name}`}>{project.title}</h3>
+              {project.context && <p class="work-context project-industry">{project.context}</p>}
+            </div>
+            <ul class="project-details">
+              {project.details.map(detail => <li>{detail}</li>)}
+            </ul>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+</div>
+
+<script>
+  import { lineMaskBands } from './line-mask';
+
+  const exhibition = document.querySelector<HTMLElement>('[data-work-rotation]');
+  const gallery = exhibition?.querySelector<HTMLElement>('.work-gallery');
+  const firstImage = gallery?.querySelector('.work-image');
+  const control = exhibition?.querySelector<HTMLButtonElement>('.work-rotation-control');
+
+  if (exhibition && gallery && firstImage && control && 'IntersectionObserver' in window && 'animate' in Element.prototype) {
+    const choices = [...gallery.querySelectorAll<HTMLInputElement>('.work-index input')];
+    const progressBars = [...gallery.querySelectorAll<HTMLElement>('.work-index-progress')];
+    const captionMasks = [...exhibition.querySelectorAll<SVGClipPathElement>('.line-mask clipPath')];
+    const panels = [...gallery.querySelectorAll<HTMLElement>('.work-project')].map(project => ({
+      project,
+      image: project.querySelector<HTMLElement>('.work-image')!,
+      caption: project.querySelector<HTMLElement>('.work-caption')!,
+    }));
+    const desktop = matchMedia('(width > 43.75rem)');
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hoverPointer = matchMedia('(any-hover: hover)');
+    const styles = getComputedStyle(exhibition);
+    const transitionDuration = parseFloat(styles.getPropertyValue('--swiss-motion-content'));
+    const easing = styles.getPropertyValue('--swiss-motion-easing').trim();
+    const selectedIndex = () => choices.findIndex(choice => choice.checked);
+    const interval = 8000;
+    let progress: Animation | undefined;
+    let inView = false;
+    let paused = false;
+    let shownIndex = selectedIndex();
+    let automaticTarget = -1;
+    let transitioning = false;
+    let revealAnimations: Animation[] = [];
+
+    const motionEnabled = () => desktop.matches && !reducedMotion.matches;
+    const canRotate = () => motionEnabled() && inView && !paused && !transitioning && !document.hidden &&
+      !gallery.matches(':focus-within') && !(hoverPointer.matches && gallery.matches(':hover'));
+
+    const updateMotion = () => {
+      control.hidden = !motionEnabled();
+      control.textContent = paused ? 'Resume projects' : 'Pause projects';
+      exhibition.toggleAttribute('data-work-progress', motionEnabled());
+      if (canRotate()) progress?.play();
+      else progress?.pause();
+    };
+
+    const show = (index: number) => {
+      shownIndex = index;
+      panels.forEach(({ project }, panelIndex) => {
+        project.toggleAttribute('data-work-active', panelIndex === index);
+        if (panelIndex === index) project.removeAttribute('aria-hidden');
+        else project.setAttribute('aria-hidden', 'true');
+      });
+    };
+
+    const updateViewport = () => {
+      const enabled = motionEnabled();
+      exhibition.toggleAttribute('data-work-reveals', enabled);
+      if (enabled) {
+        show(selectedIndex());
+      } else {
+        revealAnimations.forEach(animation => animation.cancel());
+        for (const { project } of panels) {
+          project.removeAttribute('data-work-active');
+          project.removeAttribute('data-work-outgoing');
+          project.removeAttribute('aria-hidden');
+        }
+      }
+      updateMotion();
+    };
+
+    const revealCaption = (caption: HTMLElement) => {
+      const targets = [...caption.querySelectorAll<HTMLElement>('.work-statement, .project-details')];
+      targets.forEach((target, index) => {
+        const mask = captionMasks[index];
+        const bands = lineMaskBands(target, [...target.children]);
+        if (!mask || !bands.length) return;
+
+        const stagger = transitionDuration * .2 / Math.max(2, bands.length - 1);
+        bands.forEach((band, step) => {
+          band.style.setProperty('--line-duration', `${transitionDuration * .6}ms`);
+          band.style.setProperty('--line-delay', `${transitionDuration * .2 + step * stagger}ms`);
+        });
+        mask.replaceChildren(...bands);
+        target.style.clipPath = `url(#${mask.id})`;
+      });
+
+      return () => {
+        targets.forEach(target => target.style.removeProperty('clip-path'));
+        captionMasks.forEach(mask => mask.replaceChildren());
+      };
+    };
+
+    async function revealSelection() {
+      if (transitioning || !motionEnabled()) return;
+
+      // Finish the visible wipe, then move directly to the most recent selection.
+      transitioning = true;
+      updateMotion();
+      while (motionEnabled()) {
+        const index = selectedIndex();
+        if (index < 0 || index === shownIndex) break;
+
+        const incoming = panels[index];
+        await incoming.image.querySelector('img')?.decode().catch(() => {});
+        if (!motionEnabled() || index !== selectedIndex() || index === shownIndex) continue;
+
+        const outgoing = panels[shownIndex];
+        const forward = index === automaticTarget || index > shownIndex;
+        const closed = forward ? 'inset(0 100% 0 0)' : 'inset(0 0 0 100%)';
+        const timing: KeyframeAnimationOptions = { duration: transitionDuration, easing, fill: 'both' };
+        outgoing.project.setAttribute('data-work-outgoing', '');
+        show(index);
+        const clearCaptionMasks = revealCaption(incoming.caption);
+        revealAnimations = [
+          incoming.image.animate([{ clipPath: closed }, { clipPath: 'inset(0)' }], timing),
+          outgoing.caption.animate([{ opacity: 1 }, { opacity: 0, offset: .25 }, { opacity: 0 }], timing),
+        ];
+
+        await Promise.allSettled(revealAnimations.map(animation => animation.finished));
+        clearCaptionMasks();
+        outgoing.project.removeAttribute('data-work-outgoing');
+        revealAnimations.forEach(animation => animation.cancel());
+        revealAnimations = [];
+      }
+      transitioning = false;
+      updateMotion();
+    }
+
+    const startProgress = () => {
+      progress?.cancel();
+      const index = selectedIndex();
+      const bar = progressBars[index];
+      if (!bar) return;
+
+      const animation = bar.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: interval, fill: 'forwards' },
+      );
+      progress = animation;
+      animation.onfinish = () => {
+        if (progress !== animation || !canRotate()) return;
+        automaticTarget = (index + 1) % choices.length;
+        choices[automaticTarget].checked = true;
+        void revealSelection();
+        startProgress();
+      };
+      updateMotion();
+    };
+
+    gallery.addEventListener('change', event => {
+      if (!(event.target instanceof HTMLInputElement) || !choices.includes(event.target)) return;
+      paused = true;
+      automaticTarget = -1;
+      void revealSelection();
+      startProgress();
+    });
+    control.addEventListener('click', () => {
+      paused = !paused;
+      updateMotion();
+    });
+    gallery.addEventListener('pointerenter', updateMotion);
+    gallery.addEventListener('pointerleave', updateMotion);
+    gallery.addEventListener('focusin', updateMotion);
+    gallery.addEventListener('focusout', () => requestAnimationFrame(updateMotion));
+    document.addEventListener('visibilitychange', updateMotion);
+    desktop.addEventListener('change', updateViewport);
+    reducedMotion.addEventListener('change', updateViewport);
+
+    new IntersectionObserver(([entry]) => {
+      inView = entry.intersectionRatio >= .5;
+      updateMotion();
+    }, { threshold: .5 }).observe(firstImage);
+
+    updateViewport();
+    startProgress();
+  }
+</script>

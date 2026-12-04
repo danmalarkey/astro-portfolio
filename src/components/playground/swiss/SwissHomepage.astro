@@ -1,0 +1,298 @@
+---
+import GoogleAnalytics from '../../GoogleAnalytics.astro';
+import Switcher from '../VariationSwitcher.astro';
+import BookShelf from './BookShelf.astro';
+import DotMatrix from './DotMatrix.astro';
+import EngagementPanels from './EngagementPanels.astro';
+import ExplorationEntry from './ExplorationEntry.astro';
+// import LeadershipMatrix from './LeadershipMatrix.astro';
+import LinkArrow from './LinkArrow.astro';
+import SelectedWorkGallery from './SelectedWorkGallery.astro';
+import WorkLogoRegister from './WorkLogoRegister.astro';
+import { base, headline, position, introduction } from '../variations/content';
+import { explorations } from './explorations';
+import { practice, approach } from './home-content';
+// import { focus } from './home-content';
+import './swiss.css';
+
+interface Props {
+  preview?: boolean;
+}
+
+const { preview = false } = Astro.props;
+
+const url = (value: string) => base + value.replace(/^\//, '');
+const email = 'mailto:hello@danmalarkey.com';
+const createInquiry = (title: string, actor: string) => {
+  const params = new URLSearchParams();
+  params.set('subject', `[${title}] Advisory inquiry`);
+  params.set('body', `Hi Dan,\n\nI'm reaching out as ${actor} and would like to talk about design leadership support.\n\nContext:\n- Team/company:\n- What we're navigating:\n- What kind of support we need:\n\nThanks,`);
+  return `${email}?${params.toString()}`;
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta name="description" content="Selected work and product design leadership connecting business direction, how people work, product systems, and delivery." />
+    <meta name="generator" content={Astro.generator} />
+    <title>{preview ? 'Dan Malarkey — Swiss | Playground' : 'Dan Malarkey | Product Design Leadership and Selected Work'}</title>
+    {!preview && <GoogleAnalytics />}
+    <script is:inline>
+      if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        const page = document.documentElement;
+        page.dataset.heroMotion = 'pending';
+        setTimeout(() => {
+          if (page.dataset.heroMotion === 'pending') delete page.dataset.heroMotion;
+        }, 1100);
+      }
+    </script>
+  </head>
+  <body class="swiss">
+    <a class="skip" href="#main"><span class="rising-link">Skip to content</span></a>
+    {preview && <Switcher current="swiss" />}
+    <div class="canvas">
+      <header class="site-mast grid" id="top">
+        <a class="identity" href="#top" aria-label="Dan Malarkey, home">
+          <img src={url('images/brand/d-logo-halfmoon.svg')} alt="" width="12" height="24" />
+        </a>
+        <nav aria-label="Primary">
+          <a href="#work"><span class="rising-link">Selected work</span></a>
+          {/* <a href="#focus">How I lead</a> */}
+          <a href={url('about/')}><span class="rising-link">About</span></a>
+          <a href="#contact"><span class="rising-link">Contact</span></a>
+        </nav>
+        {preview && (
+          <label class="grid-toggle" hidden>
+            <input type="checkbox" />
+            <span>Show grid</span>
+          </label>
+        )}
+      </header>
+
+      <main id="main" tabindex="-1">
+        <section class="hero" aria-labelledby="hero-title">
+          <svg class="line-mask" width="0" height="0" aria-hidden="true" focusable="false">
+            <defs><clipPath id="hero-line-mask" /></defs>
+          </svg>
+          <div class="hero-grid grid">
+            <h1 id="hero-title">{headline}</h1>
+            <div class="hero-context">
+              <p class="hero-position">{position}</p>
+              <p class="hero-intro">{introduction}</p>
+            </div>
+            <figure class="hero-photo">
+              <img src={url('images/dan.png')} alt="Dan presenting at a whiteboard to a seated group." width="1767" height="1330" fetchpriority="high" loading="eager" />
+            </figure>
+          </div>
+        </section>
+
+        <section class="practice interval" aria-labelledby="practice-title">
+          <div class="grid">
+            <header class="practice-heading">
+              <p>Clarity under pressure.</p>
+              <h2 id="practice-title">I’ve spent my career leading organizations through the decisions that matter most.</h2>
+            </header>
+            <div class="practice-register subgrid">
+              {practice.map((item, index) => (
+                <article class="practice-concept">
+                  <div class="practice-graphic" aria-hidden="true">
+                    <div class="practice-mark">
+                      <svg viewBox="0 0 300 300" fill="none" focusable="false">
+                        {index === 0 && (
+                          <g class="practice-momentum">
+                            {['#555751', '#7b7c76', '#a4a49d', '#cccbc5', 'currentColor'].map((fill, step) => {
+                              const offset = step - 2;
+                              return (
+                                <circle cx={67 + 41.5 * step} cy={217 - 33.5 * step} r="36" fill={fill}
+                                  style={`--momentum-step: ${step}; --spread-x: ${offset * 15}px; --spread-y: ${offset * -15 * 33.5 / 41.5}px`} />
+                              );
+                            })}
+                          </g>
+                        )}
+                        {index === 1 && (
+                          <g class="practice-long-view" stroke="currentColor" stroke-width="3.2">
+                            {[-3, -2, -1, 0, 1, 2, 3].map(offset => {
+                              const startY = 150 + 36 * offset;
+                              return (
+                                <line x1="34" y1={startY} x2="266" y2={150 + 8 * offset}
+                                  style={`--ray-start-skew: ${28 * offset / 232}; --ray-hover-skew: ${-4 * offset / 232}`} />
+                              );
+                            })}
+                          </g>
+                        )}
+                        {index === 2 && (
+                          <g stroke="currentColor">
+                            <path d="M22 150H278M150 22V278" stroke-width="1.3" stroke-opacity=".55" />
+                            <g class="practice-on-course" stroke-width="2.5">
+                              {[31, 53, 75, 97, 119].map(radius => (
+                                <circle cx="150" cy="150" r={radius} style={`--ring-radius: ${radius}px`} />
+                              ))}
+                            </g>
+                            <circle class="practice-focal-point" cx="150" cy="150" r="19" stroke="none" />
+                          </g>
+                        )}
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="practice-copy">
+                    <p class="practice-label">{item.eyebrow}</p>
+                    <h3>{item.labelLines.join(' ')}</h3>
+                    <p class="practice-description">{item.text}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <WorkLogoRegister id="practice-logo-cells" />
+        </section>
+
+        <section class="approach-band interval" aria-labelledby="approach-title">
+          <div class="grid">
+            <h2 id="approach-title">I turn business direction into something the organization can actually deliver.</h2>
+            {approach.map(item => (
+              <article class:list={['approach-concept', 'subgrid', `approach-${item.graphic}`]}>
+                <DotMatrix class="approach-art" matrix={item.matrix} hoverOrder={item.hoverOrder} />
+                <div class="approach-copy">
+                  <header class="approach-heading">
+                    <p class="approach-label">{item.label}</p>
+                    <h3>{item.title}</h3>
+                  </header>
+                  <p class="approach-description">{item.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section class="work-band interval" id="work" aria-labelledby="work-title">
+          <SelectedWorkGallery />
+        </section>
+
+        <EngagementPanels email={email} createInquiry={createInquiry} />
+
+        {/*
+        <section class="focus grid interval" id="focus" aria-labelledby="focus-title" data-leadership>
+          <div class="focus-narrative">
+            <LeadershipMatrix />
+            <header class="focus-heading">
+              <p class="register">How I lead</p>
+              <h2 id="focus-title">Clarity, strategy, and systems keep direction coherent from the first decision through delivery.</h2>
+            </header>
+          </div>
+          <div class="focus-register">
+            {focus.map(item => (
+              <article data-leadership-expression={item.expression} tabindex="0" aria-labelledby={`focus-${item.expression}-title`}>
+                <h3 id={`focus-${item.expression}-title`}>{item.title}</h3>
+                <p>{item.description}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+        */}
+
+        <section class="explorations interval" id="explorations" aria-labelledby="explorations-title">
+          <div class="grid">
+            <header class="explorations-heading subgrid">
+              <h2 id="explorations-title">Explorations</h2>
+            </header>
+            {explorations.map(entry => <ExplorationEntry entry={entry} />)}
+          </div>
+        </section>
+        <BookShelf />
+      </main>
+
+      <footer class="contact" id="contact">
+        <div class="grid">
+          <div class="contact-context subgrid">
+            <p>Chief Product Designer</p>
+            <p class="contact-location">Jacksonville, Florida</p>
+            <p class="contact-availability">Available for select engagements</p>
+          </div>
+
+          <h2 class="contact-name">Dan<br />Malarkey</h2>
+
+          <div class="contact-directory subgrid">
+            <p class="contact-tagline">{headline}</p>
+            <nav class="contact-navigation" aria-labelledby="contact-nav-label">
+              <p id="contact-nav-label">Navigate</p>
+              <ul>
+                <li><a href={url('about/')}><span class="rising-link">About</span></a></li>
+                <li><a href="#work"><span class="rising-link">Selected work</span></a></li>
+                <li><a href="#explorations"><span class="rising-link">Explorations</span></a></li>
+                <li><a href="#work-with-me"><span class="rising-link">Work with me</span></a></li>
+              </ul>
+            </nav>
+            <nav class="contact-links" aria-labelledby="contact-links-label">
+              <p id="contact-links-label">Connect</p>
+              <ul>
+                <li><a href={email}><span class="rising-link">Email</span> <LinkArrow destination="external" /></a></li>
+                <li><a href="https://www.linkedin.com/in/danmalarkey/"><span class="rising-link">LinkedIn</span> <LinkArrow destination="external" /></a></li>
+                <li><a href="https://github.com/danmalarkey"><span class="rising-link">GitHub</span> <LinkArrow destination="external" /></a></li>
+              </ul>
+            </nav>
+            <p class="contact-copyright">© {new Date().getFullYear()}</p>
+          </div>
+        </div>
+      </footer>
+      {preview && <div class="grid grid-debug" aria-hidden="true">{Array.from({ length: 12 }, () => <span />)}</div>}
+    </div>
+  </body>
+</html>
+
+<script>
+  import './homepage-motion';
+</script>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  if (!reducedMotion.matches && 'IntersectionObserver' in window) {
+    const marks = Array.from(document.querySelectorAll<HTMLElement>('.practice-mark'));
+    const visible = new Set<Element>();
+    let playing = false;
+
+    function playNextEntrance() {
+      if (playing || reducedMotion.matches) return;
+
+      const mark = marks.find(mark => mark.dataset.entrance === 'pending' && visible.has(mark));
+      if (!mark) return;
+
+      playing = true;
+      observer.unobserve(mark);
+      visible.delete(mark);
+      const lastToFinish = mark.querySelector('.practice-momentum circle:last-child') ?? mark;
+      lastToFinish.addEventListener('animationend', () => {
+        delete mark.dataset.entrance;
+        playing = false;
+        playNextEntrance();
+      }, { once: true });
+      mark.dataset.entrance = 'playing';
+    }
+
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, intersectionRatio } of entries) {
+        if (intersectionRatio >= 0.2) visible.add(target);
+        else visible.delete(target);
+      }
+      playNextEntrance();
+    }, { threshold: 0.2 });
+
+    for (const mark of marks) {
+      mark.dataset.entrance = 'pending';
+      observer.observe(mark);
+    }
+
+    reducedMotion.addEventListener('change', () => {
+      if (!reducedMotion.matches) return;
+
+      observer.disconnect();
+      visible.clear();
+      marks.forEach(mark => delete mark.dataset.entrance);
+    });
+  }
+</script>

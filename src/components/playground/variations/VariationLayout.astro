@@ -1,0 +1,157 @@
+---
+import '../fonts.css';
+import EditorialFooter from './EditorialFooter.astro';
+import VariationSwitcher from '../VariationSwitcher.astro';
+import { base } from './content';
+
+type Direction = 'atmospheric' | 'graphic' | 'editorial';
+const { direction } = Astro.props as { direction: Direction };
+const title = direction[0].toUpperCase() + direction.slice(1);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="Dan Malarkey on design leadership, writing, and independent product development." />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <title>{title} — Dan Malarkey | Playground</title>
+  </head>
+  <body class={direction}>
+    <a class="skip" href="#main">Skip to content</a>
+    <VariationSwitcher current={direction} />
+    <header class="masthead" id="top">
+      <div class="frame masthead-inner">
+        <a class="identity" href="#top">
+          <img src={`${base}images/brand/d-logo-halfmoon.svg`} alt="" width="12" height="24" />
+          Dan Malarkey
+        </a>
+        <nav aria-label="Primary">
+          {direction === 'editorial' ? (
+            <a href="#work">Selected Work</a>
+          ) : (
+            <a href="#perspectives">Perspectives</a>
+          )}
+          <a href="#explorations">Explorations</a>
+          <a href={`${base}about/`}>About</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+
+    {direction === 'editorial' ? <EditorialFooter /> : (
+      <footer class="site-footer">
+        <div class="frame footer-inner">
+          <a class="identity" href="#top">Dan Malarkey</a>
+          <nav aria-label="Contact">
+            <a href="mailto:hello@danmalarkey.com">Email</a>
+            <a href="https://www.linkedin.com/in/danmalarkey/">LinkedIn</a>
+          </nav>
+        </div>
+      </footer>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  body:is(.atmospheric, .graphic, .editorial) {
+    --sans: 'Geist', system-ui, sans-serif;
+    --serif: 'Newsreader', Georgia, serif;
+    --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+    --gutter: clamp(1.25rem, 5vw, 5rem);
+    --frame: 78rem;
+    --regular: 400;
+    --medium: 500;
+    --semibold: 600;
+    --light: 300;
+    margin: 0;
+    font: 1rem/1.55 var(--sans);
+    overflow-wrap: anywhere;
+  }
+  :is(.atmospheric, .graphic, .editorial) :where(h1, h2, h3, p, figure, ul) { margin: 0; }
+  :is(.atmospheric, .graphic, .editorial) :where(a) { color: inherit; text-underline-offset: .22em; }
+  :is(.atmospheric, .graphic, .editorial) :where(a:hover) { text-decoration-thickness: .13em; }
+  :is(.atmospheric, .graphic, .editorial) :where(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
+  :is(.atmospheric, .graphic, .editorial) .frame { width: min(var(--frame), 100% - 2 * var(--gutter)); margin-inline: auto; }
+  :is(.atmospheric, .graphic, .editorial) .skip {
+    position: absolute;
+    top: 0;
+    left: var(--gutter);
+    padding: .65rem 1rem;
+    background: #fff;
+    color: #121212;
+    transform: translateY(-150%);
+    z-index: 2;
+  }
+  :is(.atmospheric, .graphic, .editorial) .skip:focus { transform: none; }
+  :is(.atmospheric, .graphic, .editorial) :where(.masthead, .site-footer) nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 3vw, 2.5rem);
+    font-size: .875rem;
+  }
+  :is(.atmospheric, .graphic, .editorial) :where(.masthead, .site-footer) a {
+    min-height: 2.75rem;
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+  :is(.atmospheric, .graphic, .editorial) :where(.masthead, .site-footer) a:hover { text-decoration: underline; }
+  :is(.atmospheric, .graphic, .editorial) .identity { gap: .65em; font-weight: var(--semibold); }
+  :is(.atmospheric, .graphic, .editorial) :is(.masthead-inner, .footer-inner) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0 1.5rem;
+  }
+  :is(.atmospheric, .graphic, .editorial) .footer-inner { padding-block: 1rem; }
+  :is(.atmospheric, .graphic, .editorial) .site-footer { border-top: 1px solid var(--rule); }
+
+  .atmospheric {
+    --rule: #3b4759;
+    background: #090e18;
+    color: #eff1f6;
+  }
+  .atmospheric .masthead { border-bottom: 1px solid var(--rule); }
+  .atmospheric .masthead-inner { padding-block: .65rem; }
+
+  .graphic {
+    --rule: #171815;
+    background: #f4f0e6;
+    color: #171815;
+  }
+  .graphic .masthead { background: #f07b62; border-bottom: 1px solid var(--rule); }
+  .graphic .masthead-inner { padding-block: .6rem; }
+  .graphic .identity img, .editorial .identity img { filter: brightness(0); }
+
+  .editorial {
+    --frame: 72rem;
+    --rule: #b6ad9d;
+    background: #f3ecde;
+    color: #241e1b;
+  }
+  .editorial .masthead-inner {
+    justify-content: center;
+    flex-direction: column;
+    gap: 1rem;
+    padding-top: clamp(1.3rem, 4vw, 3.25rem);
+  }
+  .editorial .masthead .identity {
+    font: var(--regular) clamp(2.6rem, 6.4vw, 5.5rem)/.95 var(--serif);
+    letter-spacing: -.05em;
+    align-items: baseline;
+    gap: .25em;
+  }
+  .editorial .masthead .identity img { align-self: center; }
+  .editorial .masthead nav {
+    width: 100%;
+    justify-content: center;
+    border-block: 1px solid var(--rule);
+  }
+</style>

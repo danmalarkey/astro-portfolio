@@ -1,0 +1,22 @@
+---
+import VariationLayout from '../../components/playground/variations/VariationLayout.astro';
+import Atmospheric from '../../components/playground/variations/Atmospheric.astro';
+import Graphic from '../../components/playground/variations/Graphic.astro';
+import Editorial from '../../components/playground/variations/Editorial.astro';
+
+const variants = { atmospheric: Atmospheric, graphic: Graphic, editorial: Editorial };
+
+export function getStaticPaths() {
+  return ['atmospheric', 'graphic', 'editorial'].map((direction) => ({
+    params: { variation: direction },
+    props: { direction },
+  }));
+}
+
+const { direction } = Astro.props as { direction: keyof typeof variants };
+const Variant = variants[direction];
+---
+
+<VariationLayout direction={direction}>
+  <Variant />
+</VariationLayout>

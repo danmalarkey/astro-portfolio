@@ -1,16 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dan Malarkey favicon">
-    <rect width="64" height="64" rx="18" fill="#0a0a0a" />
-    <circle cx="26" cy="26" r="8" fill="#f1e218" />
-    <path
-        d="M12 26c0-10.2 8.3-18.5 18.5-18.5 7.9 0 15 5 17.6 12.4"
-        fill="none"
-        stroke="#fff7b5"
-        stroke-linecap="round"
-        stroke-width="3"
-    />
-    <circle cx="50" cy="36" r="4" fill="#c8b6ff" />
-    <path
-        d="M44.5 18.5 46 21.8l3.6.3-2.7 2.3.8 3.5-3.2-1.9-3.1 1.9.8-3.5-2.7-2.3 3.6-.3 1.4-3.3Z"
-        fill="#ffffff"
-    />
+  <style>
+    path { fill: #1c1d19; }
+    @media (prefers-color-scheme: dark) { path { fill: #f7f5ee; } }
+  </style>
+  <path d="M19 6V58A26 26 0 0 0 19 6Z" />
 </svg>

@@ -1,0 +1,160 @@
+---
+import Starfield from '../Starfield.astro';
+import { base, headline, position, introduction, perspectives, essay, writingQueue, catalist } from './content';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <Starfield />
+  <div class="frame hero-inner">
+    <p class="position">{position}</p>
+    <h1 id="hero-title">{headline}</h1>
+    <p class="intro">{introduction}</p>
+  </div>
+</section>
+
+<section class="writing" id="perspectives" aria-labelledby="perspectives-title">
+  <div class="frame">
+    <header class="writing-heading">
+      <h2 id="perspectives-title">Perspectives.</h2>
+      <p>{perspectives}</p>
+    </header>
+    <div class="writing-grid">
+      <article class="lead-essay">
+        <p class="meta">{essay.label}</p>
+        <h3>{essay.title}</h3>
+        <p class="summary">{essay.summary}</p>
+        <a class="read" href={essay.href}>Read the draft</a>
+      </article>
+      <div class="writing-queue">
+        <p class="meta">Writing in development</p>
+        <ul>
+          {writingQueue.map(({ title, status, type }) => (
+            <li>
+              <p class="meta">{type} · {status}</p>
+              <p>{title}</p>
+            </li>
+          ))}
+        </ul>
+        <a href={`${base}writing/`}>Writing roadmap</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="explorations" id="explorations" aria-labelledby="explorations-title">
+  <div class="frame">
+    <h2 id="explorations-title">Explorations.</h2>
+    <article class="product">
+      <img {...catalist.collection} loading="lazy" decoding="async" />
+      <div class="product-copy">
+        <h3>Catalist</h3>
+        <div>
+          <p>{catalist.description}</p>
+          <p class="role">{catalist.role}</p>
+          <a href={catalist.href}>Visit Catalist</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .hero {
+    isolation: isolate;
+    position: relative;
+    background: radial-gradient(ellipse at 94% 18%, #182a46, transparent 65%), #090e18;
+  }
+  .hero-inner {
+    position: relative;
+    padding-block: clamp(2.5rem, 5vw, 5rem) clamp(3rem, 7vw, 6.5rem);
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(.65rem, 1.7vw, 1.5rem);
+  }
+  .position {
+    grid-column: 8 / -1;
+    justify-self: end;
+    color: #d3dceb;
+    text-align: right;
+    font: .875rem/1.5 var(--mono);
+  }
+  h1 {
+    grid-column: 1 / 12;
+    max-inline-size: 16ch;
+    margin-block: clamp(3rem, 9vw, 9rem) clamp(2.5rem, 6vw, 5rem);
+    font-size: clamp(3.2rem, 8.6vw, 8.3rem);
+    font-weight: var(--light);
+    line-height: .98;
+    letter-spacing: -.046em;
+    text-wrap: balance;
+  }
+  .intro {
+    grid-column: 8 / -1;
+    max-inline-size: 43ch;
+    color: #c2ccda;
+    border-top: 1px solid #64728a;
+    padding-top: 1.15rem;
+    font-size: clamp(1rem, 1.65vw, 1.25rem);
+    text-wrap: pretty;
+  }
+  .writing {
+    --writing-rule: #bbc1c9;
+    background: #ebedf0;
+    color: #181e2a;
+    padding-block: clamp(3.5rem, 8vw, 8rem);
+  }
+  .writing-heading, .writing-grid, .product-copy {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+    gap: clamp(1.3rem, 6vw, 6rem);
+  }
+  .writing-heading {
+    align-items: baseline;
+    border-top: 1px solid var(--writing-rule);
+    padding-top: 1.2rem;
+  }
+  .writing-heading > p { max-inline-size: 30ch; color: #414d60; }
+  h2 {
+    font-size: clamp(2.5rem, 6vw, 6rem);
+    font-weight: var(--light);
+    line-height: 1;
+    letter-spacing: -.045em;
+  }
+  .writing-grid { margin-top: clamp(2.5rem, 6vw, 5.5rem); }
+  .meta {
+    color: #4b5667;
+    font: .8125rem/1.5 var(--mono);
+  }
+  .lead-essay h3 {
+    margin-block: 1rem;
+    max-inline-size: 18ch;
+    font: var(--regular) clamp(2.65rem, 5.15vw, 5.25rem)/.97 var(--serif);
+    letter-spacing: -.035em;
+  }
+  .read { display: inline-block; margin-top: .75rem; padding-block: .5rem; }
+  .summary { max-inline-size: 46ch; font-size: clamp(1rem, 1.55vw, 1.2rem); }
+  .writing-queue { border-top: 1px solid var(--writing-rule); padding-top: .85rem; }
+  .writing-queue ul { list-style: none; padding: 0; margin-block: .7rem 1rem; }
+  .writing-queue li { padding-block: .75rem; border-bottom: 1px solid var(--writing-rule); }
+  .writing-queue li p + p { margin-top: .2rem; }
+  .writing-queue a, .product-copy a { display: inline-block; padding-block: .5rem; }
+  .explorations { background: #0e1523; color: #eff1f6; padding-block: clamp(3.5rem, 8vw, 8rem); }
+  .explorations h2 { border-top: 1px solid #4c586c; padding-top: 1.2rem; }
+  .product { margin-top: clamp(2rem, 5vw, 4.5rem); }
+  .product img { display: block; width: 100%; height: auto; }
+  .product-copy { margin-top: 1.5rem; }
+  .product-copy h3 { font-size: clamp(2rem, 4.5vw, 4.4rem); font-weight: var(--light); line-height: 1; letter-spacing: -.035em; }
+  .product-copy .role { color: #c2ccda; margin-top: .65rem; }
+
+  @media (max-width: 46rem) {
+    .position { grid-column: 2 / -1; }
+    h1 { grid-column: 1 / -1; }
+    .intro { grid-column: 4 / -1; }
+    .writing-heading, .writing-grid, .product-copy { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 32rem) {
+    h1 { font-size: clamp(2.75rem, 12vw, 4rem); }
+    .position { font-size: .8125rem; }
+    .intro { grid-column: 2 / -1; }
+  }
+</style>

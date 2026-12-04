@@ -1,0 +1,158 @@
+---
+const frontArc = 'M374 184A164 30 0 0 1 46 184';
+const backArc = 'M46 184A164 30 0 0 1 374 184';
+const orbit = `${frontArc}A164 30 0 0 1 374 184Z`;
+---
+
+<svg
+  class="atom"
+  data-atom-study
+  viewBox="0 0 420 368"
+  role="img"
+  aria-labelledby="atom-title atom-desc"
+>
+  <title id="atom-title">Atom motion study</title>
+  <desc id="atom-desc">Three orbital planes cross around a shaded core, with a vermilion point on the nearest orbit.</desc>
+  <defs>
+    <radialGradient id="atom-core-shading" cx="34%" cy="24%" r="78%">
+      <stop stop-color="#576779" />
+      <stop offset=".52" stop-color="#303e51" />
+      <stop offset="1" stop-color="#151e2c" />
+    </radialGradient>
+  </defs>
+
+  <g class="guides" fill="none">
+    <path d="M44 184h332M210 23v322" stroke-dasharray="1 6" />
+    <path d="M48 179v10m324-10v10M205 27h10m-10 314h10" />
+  </g>
+  <g class="planes" fill="none">
+    <ellipse cx="210" cy="184" rx="156" ry="61" transform="rotate(34 210 184)" />
+    <ellipse cx="210" cy="184" rx="150" ry="23" transform="rotate(-78 210 184)" opacity=".62" />
+    <path d={backArc} transform="rotate(-32 210 184)" opacity=".7" />
+  </g>
+
+  <circle class="core" cx="210" cy="184" r="36" fill="url(#atom-core-shading)" />
+
+  <g transform="rotate(-32 210 184)" fill="none">
+    <path class="front-arc" d={frontArc} />
+    <path d={orbit} data-orbit stroke="none" />
+    <path class="accent-arc" d={orbit} pathLength="1" stroke-dasharray=".065 .935" stroke-dashoffset=".065" data-trace />
+    <circle class="electron" cx="374" cy="184" r="3.6" data-electron />
+  </g>
+</svg>
+
+<script>
+  const atom = document.querySelector<SVGSVGElement>('[data-atom-study]');
+  const orbit = atom?.querySelector<SVGPathElement>('[data-orbit]');
+  const trace = atom?.querySelector<SVGPathElement>('[data-trace]');
+  const electron = atom?.querySelector<SVGCircleElement>('[data-electron]');
+
+  if (atom && orbit && trace && electron) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const mouse = matchMedia('(hover: hover) and (pointer: fine)');
+    const orbitLength = orbit.getTotalLength();
+    const restingPhase = -.115;
+    let phase = 0;
+    let target = 0;
+    let frame: number | undefined;
+    let lastTime = 0;
+
+    const draw = (position: number) => {
+      const fraction = (position + 1) % 1;
+      const point = orbit.getPointAtLength(orbitLength * fraction);
+      electron.setAttribute('cx', point.x.toFixed(2));
+      electron.setAttribute('cy', point.y.toFixed(2));
+      trace.setAttribute('stroke-dashoffset', String(.065 - fraction));
+    };
+
+    const glide = (time: number) => {
+      const elapsed = Math.min(48, time - lastTime);
+      lastTime = time;
+      phase += (target - phase) * (1 - Math.exp(-elapsed / 240));
+      if (Math.abs(target - phase) < .0002) {
+        phase = target;
+        draw(phase);
+        frame = undefined;
+        return;
+      }
+      draw(phase);
+      frame = requestAnimationFrame(glide);
+    };
+
+    const aim = (position: number) => {
+      if (motion.matches) return;
+      target = position;
+      if (frame === undefined) {
+        lastTime = performance.now();
+        frame = requestAnimationFrame(glide);
+      }
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.intersectionRatio >= .6)) {
+        observer.disconnect();
+        aim(restingPhase);
+      }
+    }, { threshold: .6 });
+
+    observer.observe(atom);
+
+    atom.addEventListener('pointermove', (event) => {
+      if (!mouse.matches || event.pointerType !== 'mouse') return;
+      const bounds = atom.getBoundingClientRect();
+      const position = Math.max(0, Math.min(1, (event.clientX - bounds.left) / bounds.width));
+      aim(restingPhase + (position - .5) * .18);
+    });
+
+    atom.addEventListener('pointerleave', (event) => {
+      if (mouse.matches && event.pointerType === 'mouse') aim(restingPhase);
+    });
+
+    motion.addEventListener('change', () => {
+      if (!motion.matches) return;
+      if (frame !== undefined) cancelAnimationFrame(frame);
+      frame = undefined;
+      phase = 0;
+      draw(phase);
+    });
+  }
+</script>
+
+<style>
+  .atom {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .guides {
+    stroke: var(--support-dark);
+    stroke-width: .7;
+    opacity: .29;
+  }
+
+  .planes {
+    stroke: var(--support-dark);
+    stroke-width: .8;
+    opacity: .45;
+  }
+
+  .core {
+    stroke: #536273;
+    stroke-width: .65;
+  }
+
+  .front-arc {
+    stroke: var(--support-dark);
+    stroke-width: 1;
+    opacity: .72;
+  }
+
+  .accent-arc {
+    stroke: var(--signal);
+    stroke-width: 1.2;
+    stroke-linecap: round;
+  }
+
+  .electron { fill: var(--signal); }
+</style>

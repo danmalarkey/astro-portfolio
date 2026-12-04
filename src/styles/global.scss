@@ -4,6 +4,7 @@
 @use "./settings/grid";
 @use "./settings/typography";
 @use "./settings/visual-language";
+@use "./settings/motion.css";
 
 // Components
 @use "./components/cards";
@@ -121,9 +122,7 @@
   --duration-transition-fast: 0.18s;
   --duration-transition-medium: 0.22s;
   --duration-transition-slow: 0.35s;
-  --duration-transition-interactive-bg: 0.42s;
   --duration-transition-interactive-ui: 0.28s;
-  --easing-standard: ease;
   --motion-lift-subtle: -0.0625rem;
   --z-index-floating-nav: 10000;
   --size-header-blur: 0.75rem;

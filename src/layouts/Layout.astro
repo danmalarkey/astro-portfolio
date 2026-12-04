@@ -8,6 +8,7 @@ interface Props {
 // 1. Import the global SCSS here.
 // Vite watches imports in the script section much better than @use in <style> tags.
 import '../styles/global.scss';
+import GoogleAnalytics from '../components/GoogleAnalytics.astro';
 
 const { title, pageTitle, description } = Astro.props as Props;
 const resolvedTitle = pageTitle ?? title ?? "Dan Malarkey";
@@ -15,9 +16,6 @@ const resolvedDescription =
 	description ??
 	"Portfolio and writing platform for Dan Malarkey, focused on design leadership, product direction, and selective advisory work.";
 const inferredBaseUrl = Astro.url.pathname.startsWith('/astro-portfolio') ? '/astro-portfolio/' : '/';
-const googleTagId = import.meta.env.PROD
-	? import.meta.env.PUBLIC_GOOGLE_TAG_ID?.trim()
-	: undefined;
 ---
 
 <!doctype html>
@@ -29,17 +27,7 @@ const googleTagId = import.meta.env.PROD
 		<link rel="icon" type="image/svg+xml" href={`${inferredBaseUrl}favicon.svg`} />
 		<meta name="generator" content={Astro.generator} />
 		<title>{resolvedTitle}</title>
-		{googleTagId && (
-			<>
-				<script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
-				<script is:inline define:vars={{ googleTagId }}>
-					window.dataLayer = window.dataLayer || [];
-					function gtag() { dataLayer.push(arguments); }
-					gtag('js', new Date());
-					gtag('config', googleTagId);
-				</script>
-			</>
-		)}
+		<GoogleAnalytics />
 		<!--<style lang="scss" is:global>-->
 		<!--	@use '../styles/global.scss';-->
 		<!--</style>-->

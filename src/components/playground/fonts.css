@@ -1,0 +1,14 @@
+@font-face {
+  font-family: 'Geist';
+  src: url('../../assets/fonts/GeistVariableVF.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Newsreader';
+  src: url('../../assets/fonts/Newsreader/Newsreader-latin.woff2') format('woff2');
+  font-style: normal;
+  font-display: swap;
+}
