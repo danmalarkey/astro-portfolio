@@ -100,8 +100,9 @@ const createInquiry = (title: string, actor: string) => {
             <div class="practice-register subgrid">
               {practice.map((item, index) => (
                 <article class="practice-concept">
-                  <div class="practice-graphic" aria-hidden="true">
-                    <div class="practice-mark">
+                  <div class="practice-graphic">
+                    <p class="practice-label">{item.eyebrow}</p>
+                    <div class="practice-mark" aria-hidden="true">
                       <svg viewBox="0 0 300 300" fill="none" focusable="false">
                         {index === 0 && (
                           <g class="practice-momentum">
@@ -140,7 +141,6 @@ const createInquiry = (title: string, actor: string) => {
                     </div>
                   </div>
                   <div class="practice-copy">
-                    <p class="practice-label">{item.eyebrow}</p>
                     <h3>{item.labelLines.join(' ')}</h3>
                     <p class="practice-description">{item.text}</p>
                   </div>
@@ -153,7 +153,7 @@ const createInquiry = (title: string, actor: string) => {
 
         <section class="approach-band interval" aria-labelledby="approach-title">
           <div class="grid">
-            <h2 id="approach-title">I turn business direction into something the organization can actually deliver.</h2>
+            <h2 id="approach-title">I create coherence across business ambition, human activity, and product innovation.</h2>
             {approach.map(item => (
               <article class:list={['approach-concept', 'subgrid', `approach-${item.graphic}`]}>
                 <DotMatrix class="approach-art" matrix={item.matrix} hoverOrder={item.hoverOrder} />

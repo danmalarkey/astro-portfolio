@@ -2,11 +2,38 @@
 interface Props {
   destination: 'internal' | 'external';
   class?: string;
+  roll?: boolean;
+  direction?: 'left' | 'right';
 }
 
-const { destination, class: className } = Astro.props;
+const { destination, class: className, roll, direction = 'right' } = Astro.props;
+const horizontalPaths = {
+  left: 'M20.5 12h-16M11 5.5l-6.5 6.5 6.5 6.5',
+  right: 'M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5',
+};
+const path = destination === 'external' ? 'M4.5 19.5 19.5 4.5M7.5 4.5h12v12' : horizontalPaths[direction];
 ---
 
-<svg class={className} data-destination={destination} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false">
-  <path d={destination === 'external' ? 'M4.5 19.5 19.5 4.5M7.5 4.5h12v12' : 'M3.5 12h16M13 5.5l6.5 6.5-6.5 6.5'} />
+<svg class:list={[className, { 'link-arrow--roll': roll }]} data-destination={destination} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true" focusable="false">
+  <g>
+    <path d={path} />
+    {roll && <path d={path} transform="translate(0 24)" />}
+  </g>
 </svg>
+
+<style>
+  .link-arrow--roll { overflow: hidden; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .link-arrow--roll > g {
+      transform-box: view-box;
+      transition: transform var(--duration-transition-interactive-bg) var(--easing-standard);
+    }
+
+    :global(:is(a, button:not([aria-disabled='true'])):focus-visible) .link-arrow--roll > g { transform: translateY(-100%); }
+
+    @media (hover: hover) {
+      :global(:is(a, button:not([aria-disabled='true'])):hover) .link-arrow--roll > g { transform: translateY(-100%); }
+    }
+  }
+</style>

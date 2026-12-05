@@ -5,9 +5,8 @@ type Classification = 'Ideas' | 'Products' | 'Practice' | 'Research' | 'Press';
 export interface Exploration {
   classification: Classification;
   title: string;
-  description?: string;
-  details?: readonly string[];
-  image?: { src: string; alt: string; width: number; height: number };
+  description: string;
+  image: { src: string; alt: string; width: number; height: number; position?: string };
   href: string;
   destination: 'internal' | 'external';
   linkLabel?: string;
@@ -17,12 +16,13 @@ export const explorations: [Exploration, ...Exploration[]] = [
   {
     classification: 'Press',
     title: 'Figma’s Fight for Survival',
-    details: ['Fast Company · By Clive Thompson', 'Interview · Winter 2026/2027'],
+    description: 'Interviewed by Clive Thompson on how AI is changing design tools and the way software is created.',
     image: {
-      src: `${base}images/playground/swiss/fast-company-figma.png`,
+      src: `${base}images/playground/swiss/fast-company-figma.webp`,
       alt: 'A toy conductor in a blue coat leads four robot musicians.',
-      width: 971,
-      height: 719,
+      width: 1738,
+      height: 1252,
+      position: 'center top',
     },
     href: 'https://apple.news/AKwMKJWsZTmujmSGPZEN_rg',
     destination: 'external',
@@ -32,8 +32,7 @@ export const explorations: [Exploration, ...Exploration[]] = [
     classification: 'Products',
     title: 'Catalist',
     description: catalist.description,
-    details: [catalist.role],
-    image: catalist.collection,
+    image: { ...catalist.collection, position: 'right center' },
     href: catalist.href,
     destination: 'external',
     linkLabel: 'Explore Catalist',

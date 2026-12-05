@@ -55,7 +55,7 @@ export const projects = [
     name: 'insurance',
     featured: true,
     "kicker": "Regulated insurance",
-    "title": "Connecting agents, members, and underwriting through shared operations.",
+    "title": "Supporting an insurance business through platform inception, launch, and rapid commercial growth within months.",
     "details": [
       "Business workshops",
       "Agent and member experiences",
@@ -72,7 +72,7 @@ export const projects = [
     name: 'franchise',
     featured: true,
     "kicker": "Franchise operations",
-    "title": "Designing around the work of managing commercial fence projects.",
+    "title": "Reimagining a fencing platform to support franchise growth and unlock new business opportunities.",
     "details": [
       "Bid Management",
       "Reporting & Forecasting",
@@ -140,10 +140,9 @@ export const practice = [
   {
     "eyebrow": "Momentum",
     "labelLines": [
-      "Chief Product Designer",
-      "at feature[23]"
+      "Building and scaling a design practice"
     ],
-    "text": "Built and scaled the practice around connecting business, people, product, and delivery.",
+    "text": "Developing people and capabilities across teams to connect business direction, product vision, and delivery.",
     "outlineImage": "images/home-v3/practice/practice-rocket-outline.svg",
     "detailImage": "images/home-v3/practice/practice-rocket-detail.png"
   },
@@ -163,7 +162,7 @@ export const practice = [
       "Systems-led, people-first",
       "operating model"
     ],
-    "text": "Built a model for understanding the organization before shaping the product around it.",
+    "text": "Building systems that enable human ambition and expand the possibilities of what people and businesses can achieve.",
     "outlineImage": "images/home-v3/practice/practice-helmet-outline.svg",
     "detailImage": "images/home-v3/practice/practice-helmet-detail.png"
   }
@@ -172,9 +171,9 @@ export const practice = [
 export const approach = [
   {
     "graphic": "direction",
-    "label": "Business context",
-    "title": "Set the business direction.",
-    "description": "Understand what the organization is trying to achieve, how success is measured, and what is getting in the way before deciding what should change.",
+    "label": "Business ambition",
+    "title": "Explore the next horizon.",
+    "description": "Uncover opportunities, challenge assumptions, and establish a vision grounded in business goals, market conditions, and strategic choices.",
     "matrix": [
       [1, 1, 3, 1, 1],
       [1, 1, 1, 3, 1],
@@ -189,9 +188,9 @@ export const approach = [
   },
   {
     "graphic": "reality",
-    "label": "People and work",
+    "label": "Human activity",
     "title": "Understand the operating reality.",
-    "description": "See how people, teams, activities, decisions, and constraints interact before shaping the product around them.",
+    "description": "Examine how people, teams, culture, activities, and organizational capabilities influence the way work happens and how it could evolve.",
     "matrix": [
       [3, 3, 1, 2, 2],
       [3, 2, 1, 3, 3],
@@ -206,9 +205,9 @@ export const approach = [
   },
   {
     "graphic": "formation",
-    "label": "Product and delivery",
-    "title": "Build the system to deliver it.",
-    "description": "Connect product direction, concepts, workflows, standards, and implementation so intent survives the move into delivery.",
+    "label": "Product innovation",
+    "title": "Turn vision into meaningful impact.",
+    "description": "Translate ideas into concepts, experiences, and working systems that people can understand, evaluate, and build upon.",
     "matrix": [
       [1, 1, 1, 1, 1],
       [1, 2, 2, 2, 2],
@@ -253,25 +252,25 @@ export const focus = [
 export const engagements = [
   {
     "title": "Fractional Product Leadership",
-    "cardFit": "Product leadership for organizations that need ongoing direction, stronger alignment, and a more coherent product practice without adding a full-time leadership role.",
+    "cardFit": "When product decisions lack clear ownership, or a growing team needs senior direction, I provide ongoing leadership without the commitment of a full-time executive hire.",
     "conceptLabel": "Select ongoing partnership",
     "actorLabel": "an organization seeking fractional product leadership"
   },
   {
     "title": "Product Strategy",
-    "cardFit": "Get clarity on important business opportunities, competing priorities, and product decisions. Establish a vision and a direction for your product before committing time, people, and investment.",
+    "cardFit": "When a business is exploring new opportunities, reconsidering its product direction, or facing consequential investment decisions, I help establish a vision and determine what's worth pursuing.",
     "conceptLabel": "Focused advisory",
     "actorLabel": "a product leader seeking strategic support"
   },
   {
     "title": "Experience Innovation",
-    "cardFit": "Explore new ways for products and services to support the people who depend on them. Rethink existing experiences, develop new concepts, and understand what those changes mean for the business and the people doing the work.",
+    "cardFit": "When existing products or services limit growth, adoption, or the way people work, I explore new concepts and experiences that create greater value for the business and the people it serves.",
     "conceptLabel": "Product & service experiences",
     "actorLabel": "a team exploring product and service experiences"
   },
   {
     "title": "AI Enablement",
-    "cardFit": "Develop the capabilities your teams need to design and build products with AI. Connect product knowledge, design systems, tools, and working practices so teams can explore ideas earlier and maintain quality from concept through implementation.",
+    "cardFit": "When organizations are ready to adopt AI but lack the foundations to use it effectively, I help develop the knowledge, systems, capabilities, and working practices needed to design and build with confidence.",
     "conceptLabel": "Capability & enablement",
     "actorLabel": "a team developing its AI capabilities"
   }
