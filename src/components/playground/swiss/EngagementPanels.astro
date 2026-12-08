@@ -1,28 +1,47 @@
 ---
+import type { ComponentProps } from 'astro/types';
+import PrincipleGraphic from './PrincipleGraphic.astro';
+import { workWithMePath } from '../../../data/work-with-me';
 import { engagements } from './home-content';
 import LinkArrow from './LinkArrow.astro';
 
+type Principle = ComponentProps<typeof PrincipleGraphic>['principle'];
+
 interface Props {
-  email: string;
-  createInquiry: (title: string, actor: string) => string;
+  principles?: readonly { id: Principle; title: string; body: string }[];
 }
 
-const { email, createInquiry } = Astro.props;
+const { principles } = Astro.props;
+const sectionId = principles ? 'principles-panels' : 'work-with-me';
+const trackId = principles ? 'principles-panel-track' : 'engagement-panel-track';
+const panels = principles
+  ? principles.map(({ id, title, body }) => ({ title, body, graphic: id }))
+  : engagements.map(item => ({
+      title: item.title,
+      body: item.cardFit,
+      eyebrow: item.conceptLabel,
+      href: `${workWithMePath}#${item.id}`,
+    }));
 ---
 
-<section class="engagement-panels interval" id="work-with-me" aria-labelledby="engagement-panels-title" data-engagement-panels>
-  <div class="engagement-panels-run" id="work-with-me-panels">
+<section
+  class:list={['engagement-panels', principles ? 'engagement-panels--principles' : 'interval']}
+  id={sectionId}
+  aria-labelledby={principles ? 'leadership-title' : 'engagement-panels-title'}
+  data-engagement-panels
+>
+  <div class="engagement-panels-run" id={principles ? undefined : "work-with-me-panels"}>
     <div class="engagement-panels-stage">
       <header class="engagement-panels-header grid">
-        <h2 id="engagement-panels-title">Work with me.</h2>
+        {!principles && <h2 id="engagement-panels-title">Work with me.</h2>}
         <div class="engagement-panels-controls" data-panel-controls hidden>
-          <button type="button" aria-label="Previous panel" aria-controls="engagement-panel-track" data-panel-previous>
+          <button type="button" aria-label="Previous panel" aria-controls={trackId} data-panel-previous>
             <span class="engagement-panel-arrow" aria-hidden="true">
               <LinkArrow destination="internal" direction="left" />
               <LinkArrow destination="internal" direction="left" />
             </span>
           </button>
-          <button type="button" aria-label="Next panel" aria-controls="engagement-panel-track" data-panel-next>
+          <button type="button" aria-label="Next panel" aria-controls={trackId} data-panel-next>
             <span class="engagement-panel-arrow" aria-hidden="true">
               <LinkArrow destination="internal" />
               <LinkArrow destination="internal" />
@@ -31,33 +50,37 @@ const { email, createInquiry } = Astro.props;
         </div>
       </header>
 
-      <div class="engagement-panel-track" id="engagement-panel-track" role="region" aria-label="Engagement and contact panels" style={`--engagement-count: ${engagements.length}`}>
-        {engagements.map((item, index) => {
+      <div class="engagement-panel-track" id={trackId} role="region" aria-label={principles ? "Design principles" : "Engagement and contact panels"} style={`--engagement-count: ${panels.length}`}>
+        {panels.map((item, index) => {
           const number = String(index + 1).padStart(2, '0');
           const titleBreak = item.title.lastIndexOf(' ') + 1;
           return (
             <article class="engagement-panel" style={`--panel-index: ${index}`}>
               <header>
-                <p class="engagement-category">{item.conceptLabel}</p>
-                <h3>{item.title.slice(0, titleBreak)}<span>{item.title.slice(titleBreak)}</span></h3>
+                {'eyebrow' in item && <p class="engagement-category">{item.eyebrow}</p>}
+                <h3 data-panel-focus={principles || undefined} tabindex={principles ? -1 : undefined}>{item.title.slice(0, titleBreak)}<span>{item.title.slice(titleBreak)}</span></h3>
               </header>
               <div class="engagement-panel-footer">
-                <p class="engagement-description">{item.cardFit}</p>
-                <a class="engagement-panel-action" href={createInquiry(item.title, item.actorLabel)} aria-label={`Work with me on ${item.title.toLowerCase()}`}><span class="rising-link">Work with me</span></a>
+                <p class="engagement-description">{item.body}</p>
+                {'href' in item && <a class="engagement-panel-action" href={item.href} aria-label={`Work with me on ${item.title.toLowerCase()}`}><span class="rising-link">Work with me</span></a>}
                 <button class="engagement-panel-number" type="button" aria-label={`Return to ${item.title}`} aria-hidden="true" disabled>
-                  <span class="engagement-panel-number-line" aria-hidden="true"><span>{number}</span></span>
+                  <span class="engagement-panel-number-line" aria-hidden="true">
+                    {'graphic' in item
+                      ? <PrincipleGraphic principle={item.graphic} instanceId={`about-${item.graphic}`} />
+                      : <span>{number}</span>}
+                  </span>
                 </button>
               </div>
             </article>
           );
         })}
-        <article class="engagement-panel engagement-panel--contact" style={`--panel-index: ${engagements.length}`}>
+        {!principles && <article class="engagement-panel engagement-panel--contact" style={`--panel-index: ${panels.length}`}>
           <h3>Let’s <span>talk.</span></h3>
           <div class="engagement-panel-footer">
             <p class="engagement-description">Available for select advisory, consulting, and fractional leadership engagements where sharper direction and stronger product design leadership can move the work forward.</p>
-            <a class="engagement-panel-action" href={email}><span class="rising-link">Book a call</span></a>
+            <a class="engagement-panel-action" href={`${workWithMePath}#discovery-conversation`}><span class="rising-link">Book a call</span></a>
           </div>
-        </article>
+        </article>}
       </div>
     </div>
   </div>
@@ -68,6 +91,27 @@ const { email, createInquiry } = Astro.props;
     --panel-rail: calc(var(--spacing-4xl) + var(--spacing-lg));
     --panel-width: 42%;
     background: var(--paper);
+  }
+  .engagement-panels--principles {
+    --principle-art-size: calc(var(--spacing-4xl) * 4);
+    margin-block-start: calc(var(--spacing-content-gap) + var(--spacing-row-gap));
+  }
+  .engagement-panels--principles .engagement-panels-header:has([hidden]) { display: none; }
+  .engagement-panels--principles {
+    .engagement-panel {
+      display: grid;
+      grid-template-rows: auto auto auto;
+      gap: var(--space-heading-content);
+    }
+    .engagement-panel > header { grid-row: 2; }
+    .engagement-panel-footer { display: contents; }
+    .engagement-description { grid-row: 3; }
+    .engagement-panel-number {
+      grid-row: 1;
+      justify-self: start;
+      inline-size: min(100%, var(--principle-art-size));
+    }
+    .engagement-panel-number-line { display: block; }
   }
   .engagement-panels-run { scroll-margin-block-start: var(--interval); }
   .engagement-panels-header {
@@ -127,14 +171,9 @@ const { email, createInquiry } = Astro.props;
     background: var(--paper);
   }
   .engagement-panel + .engagement-panel { border-block-start: 1px solid var(--rule); }
-  .engagement-panel h3 {
-    font-family: var(--serif);
-    font-size: var(--headline);
-    line-height: 1.09;
-    text-rendering: optimizeLegibility;
-  }
   .engagement-panel h3 span { display: block; }
-  .engagement-panel header h3 { margin-block-start: var(--spacing-tight); }
+  .engagement-panel header h3 { margin-block-start: var(--space-label-heading); }
+  .engagement-panels--principles .engagement-panel header h3 { margin-block-start: 0; }
   .engagement-panel-footer {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -174,19 +213,11 @@ const { email, createInquiry } = Astro.props;
     .engagement-panel-footer p { max-width: none; }
     .engagement-panel-footer .engagement-panel-action {
       align-self: center;
-      margin-block-start: 0;
     }
   }
 
   @media (width > 57rem) and (height > 43.75rem) and (prefers-reduced-motion: no-preference) {
     .engagement-panels[data-pinned] {
-      .engagement-panels-run {
-        min-block-size: calc(var(--panel-stage-height, 0px) + var(--panel-scroll-distance, 0px));
-      }
-      .engagement-panels-stage {
-        position: sticky;
-        inset-block-start: var(--panel-viewport-inset, var(--spacing-sm));
-      }
       .engagement-panels-header h2 { grid-column: 1 / 10; }
       .engagement-panels-controls:not([hidden]) {
         display: flex;
@@ -211,12 +242,14 @@ const { email, createInquiry } = Astro.props;
         cursor: default;
       }
       .engagement-panel-track {
-        display: flex;
-        overflow: hidden;
         margin-inline-start: var(--edge);
       }
+      &.engagement-panels--principles .engagement-panel-track::after {
+        content: "";
+        flex: 0 0 max(0rem, calc(100% - var(--panel-width) - (var(--engagement-count) - 1) * var(--panel-rail)));
+      }
       .engagement-panel {
-        --panel-inline-padding: clamp(var(--spacing-xl), 4.5cqw, var(--spacing-4xl));
+        --panel-inline-padding: var(--engagement-panel-inline-padding);
         flex: 0 0 var(--panel-width);
         min-inline-size: 0;
         box-sizing: border-box;
@@ -261,185 +294,31 @@ const { email, createInquiry } = Astro.props;
       .engagement-panel > header, .engagement-panel-footer > :is(p, a) {
         opacity: clamp(0, 1.2 - 1.65 * var(--panel-fold, 0), 1);
       }
+      &.engagement-panels--principles {
+        .engagement-panel {
+          grid-template-rows: minmax(var(--principle-art-size), 1fr) auto auto;
+          gap: var(--spacing-sm);
+        }
+        .engagement-panel-number {
+          grid-row: auto;
+          inline-size: var(--panel-rail);
+          inset-inline-start: calc(var(--panel-inline-padding) * (1 - var(--fold)) - 1px * var(--fold));
+        }
+        .engagement-panel-number-line {
+          --collapsed-art-size: calc(var(--panel-rail) - var(--spacing-md));
+          inline-size: calc(var(--principle-art-size) * (1 - var(--fold)) + var(--collapsed-art-size) * var(--fold));
+          inset-block: var(--spacing-3xl) auto;
+          inset-inline-start: calc(50% * var(--fold));
+          transform: translateX(calc(-50% * var(--fold)));
+        }
+      }
     }
   }
 </style>
 
 <script>
+  import { setupPinnedPanels } from './pinned-panels';
+
   const section = document.querySelector<HTMLElement>('[data-engagement-panels]');
-  const run = section?.querySelector<HTMLElement>('.engagement-panels-run');
-  const stage = section?.querySelector<HTMLElement>('.engagement-panels-stage');
-  const track = section?.querySelector<HTMLElement>('.engagement-panel-track');
-  const controls = section?.querySelector<HTMLElement>('[data-panel-controls]');
-  const previous = controls?.querySelector<HTMLButtonElement>('[data-panel-previous]');
-  const next = controls?.querySelector<HTMLButtonElement>('[data-panel-next]');
-
-  if (section && run && stage && track && controls && previous && next) {
-    const panels = [...track.querySelectorAll<HTMLElement>('.engagement-panel')];
-    const rails = [...track.querySelectorAll<HTMLButtonElement>('.engagement-panel-number')];
-    const actions = [...track.querySelectorAll<HTMLAnchorElement>('.engagement-panel-action')];
-    const desktop = matchMedia('(width > 57rem) and (height > 43.75rem) and (prefers-reduced-motion: no-preference)');
-
-    interface Layout {
-      inset: number;
-      travel: number;
-      hold: number;
-      range: number;
-      stops: number[];
-    }
-
-    let layout: Layout | undefined;
-    let scrollOffset = 0;
-    let previousIndex = -1;
-    let nextIndex = -1;
-    let frame = 0;
-    let transferringFocus = false;
-
-    const clampProgress = (value: number) => Math.max(0, Math.min(1, value));
-    const startAt = (inset: number) => window.scrollY + run.getBoundingClientRect().top - inset;
-    const focusWithoutNavigation = (element: HTMLElement) => {
-      transferringFocus = true;
-      element.focus({ preventScroll: true });
-      transferringFocus = false;
-    };
-
-    const updateProgress = () => {
-      if (!layout) return;
-      const { inset, travel, range, stops } = layout;
-      scrollOffset = inset - run.getBoundingClientRect().top;
-      const position = clampProgress(scrollOffset / travel) * range;
-      track.scrollLeft = position;
-      previousIndex = stops.findLastIndex(stop => stop < position - 1);
-      nextIndex = stops.findIndex(stop => stop > position + 1);
-      previous.setAttribute('aria-disabled', String(previousIndex < 0));
-      next.setAttribute('aria-disabled', String(nextIndex < 0));
-
-      rails.forEach((rail, index) => {
-        const span = stops[index + 1] - stops[index];
-        const fold = clampProgress((position - stops[index]) / (span - 1));
-        panels[index].style.setProperty('--panel-fold', String(fold));
-
-        const action = actions[index];
-        if (fold === 1 && rail.disabled) {
-          rail.disabled = false;
-          rail.removeAttribute('aria-hidden');
-          action.tabIndex = -1;
-          if (document.activeElement === action) focusWithoutNavigation(rail);
-        } else if (fold < 1 && !rail.disabled) {
-          action.removeAttribute('tabindex');
-          if (document.activeElement === rail) focusWithoutNavigation(action);
-          rail.disabled = true;
-          rail.setAttribute('aria-hidden', 'true');
-        }
-      });
-    };
-
-    const navigate = (index: number, behavior: ScrollBehavior) => {
-      if (!layout || index < 0) return;
-      const offset = layout.stops[index] / layout.range * layout.travel;
-      window.scrollTo({ top: startAt(layout.inset) + offset, behavior });
-      if (behavior === 'instant') updateProgress();
-    };
-
-    const showStatic = () => {
-      const oldLayout = layout;
-      const active = document.activeElement;
-      layout = undefined;
-      delete section.dataset.pinned;
-      controls.hidden = true;
-      track.scrollLeft = 0;
-      rails.forEach((rail, index) => {
-        rail.disabled = true;
-        rail.setAttribute('aria-hidden', 'true');
-        panels[index].style.removeProperty('--panel-fold');
-        actions[index].removeAttribute('tabindex');
-      });
-      if (oldLayout && scrollOffset >= 0 && scrollOffset <= oldLayout.travel + oldLayout.hold) {
-        const position = clampProgress(scrollOffset / oldLayout.travel) * oldLayout.range;
-        const index = oldLayout.stops.findLastIndex(stop => stop <= position + 1);
-        const panelTop = panels[index].getBoundingClientRect().top + window.scrollY;
-        window.scrollTo({ top: panelTop - oldLayout.inset, behavior: 'instant' });
-        if (active && (controls.contains(active) || rails.some(rail => rail === active))) {
-          focusWithoutNavigation(actions[index]);
-        }
-      }
-    };
-
-    const measure = () => {
-      if (!desktop.matches) {
-        if (section.hasAttribute('data-pinned')) showStatic();
-        return;
-      }
-
-      const oldLayout = layout;
-      const height = window.innerHeight;
-      const readingLine = height * .35;
-      const staticIndex = !oldLayout && run.getBoundingClientRect().top < 0
-        ? panels.findIndex(panel => {
-            const { top, bottom } = panel.getBoundingClientRect();
-            return top <= readingLine && bottom > readingLine;
-          })
-        : -1;
-
-      section.dataset.pinned = '';
-      controls.hidden = false;
-      const stageHeight = stage.getBoundingClientRect().height;
-      const range = track.scrollWidth - track.clientWidth;
-      if (stageHeight >= height || range <= 0) {
-        showStatic();
-        return;
-      }
-
-      const sectionPadding = parseFloat(getComputedStyle(section).paddingBlockStart);
-      const inset = Math.min((height - stageHeight) / 2, sectionPadding);
-      const travel = Math.min(range, height * 1.5);
-      const hold = height * .45;
-      const railWidth = rails[0].getBoundingClientRect().width;
-      const panelWidth = panels[0].getBoundingClientRect().width;
-      const stops = rails.map((_, index) => index * (panelWidth - railWidth));
-      stops.push(range);
-      layout = { inset, travel, hold, range, stops };
-      section.style.setProperty('--panel-stage-height', `${stageHeight}px`);
-      section.style.setProperty('--panel-viewport-inset', `${inset}px`);
-      section.style.setProperty('--panel-scroll-distance', `${travel + hold}px`);
-
-      if (oldLayout && scrollOffset >= 0 && scrollOffset <= oldLayout.travel + oldLayout.hold) {
-        // Preserve the reading position through changes in viewport dimensions.
-        const progress = clampProgress(scrollOffset / oldLayout.travel);
-        const endProgress = clampProgress((scrollOffset - oldLayout.travel) / oldLayout.hold);
-        const top = startAt(inset) + progress * travel + endProgress * hold;
-        if (Math.abs(top - window.scrollY) > 1) window.scrollTo({ top, behavior: 'instant' });
-      } else if (staticIndex > 0) {
-        navigate(staticIndex, 'instant');
-      }
-
-      updateProgress();
-    };
-
-    previous.addEventListener('click', () => navigate(previousIndex, 'smooth'));
-    next.addEventListener('click', () => navigate(nextIndex, 'smooth'));
-    rails.forEach((rail, index) => {
-      rail.addEventListener('click', event => {
-        navigate(index, event.detail === 0 ? 'instant' : 'smooth');
-        focusWithoutNavigation(actions[index]);
-      });
-    });
-
-    track.addEventListener('focusin', event => {
-      if (transferringFocus || !(event.target instanceof HTMLAnchorElement) || !event.target.matches(':focus-visible')) return;
-      navigate(actions.indexOf(event.target), 'instant');
-    });
-
-    window.addEventListener('scroll', () => {
-      if (!layout || frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        updateProgress();
-      });
-    }, { passive: true });
-    window.addEventListener('resize', measure);
-    desktop.addEventListener('change', measure);
-    new ResizeObserver(measure).observe(stage);
-    measure();
-  }
+  if (section) setupPinnedPanels(section);
 </script>

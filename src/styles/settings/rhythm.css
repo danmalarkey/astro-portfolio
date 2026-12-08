@@ -1,0 +1,20 @@
+:root {
+  --spacing-2xs: .25rem;
+  --spacing-xs: .5rem;
+  --spacing-tight: .75rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 2.5rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 3.5rem;
+  --spacing-4xl: 4rem;
+
+  --line-height-body: 1.5;
+  --line-height-reading: 1.6;
+  --space-label-heading: var(--spacing-xs);
+  --space-heading-content: var(--spacing-tight);
+  --space-paragraph: var(--spacing-sm);
+  --space-list-item: var(--spacing-2xs);
+  --space-content-group: var(--spacing-md);
+}

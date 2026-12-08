@@ -1,0 +1,101 @@
+---
+import GoogleAnalytics from '../../GoogleAnalytics.astro';
+import Switcher from '../VariationSwitcher.astro';
+import { base, headline } from '../variations/content';
+import { workWithMePath } from '../../../data/work-with-me';
+import LinkArrow from './LinkArrow.astro';
+import './swiss.css';
+
+interface Props {
+  title: string;
+  description: string;
+  home?: boolean;
+  page?: 'about' | 'work-with-me';
+  preview?: boolean;
+}
+
+const { title, description, home = false, page, preview = false } = Astro.props;
+const url = (path: string) => base + path;
+const homePath = home ? '' : base;
+const navigation = [
+  { label: 'Selected work', href: `${homePath}#work` },
+  { label: 'About', href: url('about/'), current: page === 'about' },
+  { label: 'Work with me', href: workWithMePath, current: page === 'work-with-me' },
+  { label: 'Explorations', href: `${homePath}#explorations` },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {preview && <meta name="robots" content="noindex" />}
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <title>{title}</title>
+    {!preview && <GoogleAnalytics />}
+  </head>
+  <body class="swiss">
+    <a class="skip" href="#main"><span class="rising-link">Skip to content</span></a>
+    {preview && <Switcher current="swiss" />}
+    <div class="canvas">
+      <header class="site-mast grid" id="top">
+        <a class="identity" href={home ? "#top" : base} aria-label="Dan Malarkey, home">
+          <img src={url('images/brand/d-logo-halfmoon.svg')} alt="" width="12" height="24" />
+        </a>
+        <nav aria-label="Primary">
+          {navigation.map(({ label, href, current }) => (
+            <a {href} aria-current={current ? 'page' : undefined}><span class="rising-link">{label}</span></a>
+          ))}
+        </nav>
+        {preview && (
+          <label class="grid-toggle" hidden>
+            <input type="checkbox" />
+            <span>Show grid</span>
+          </label>
+        )}
+      </header>
+
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="contact" id="contact">
+        <div class="grid">
+          <div class="contact-context subgrid">
+            <p>Chief Product Designer</p>
+            <p class="contact-location">Jacksonville, Florida</p>
+            <p class="contact-availability">Available for select engagements</p>
+          </div>
+
+          <h2 class="contact-name">Dan<br />Malarkey</h2>
+
+          <div class="contact-directory subgrid">
+            <p class="contact-tagline">{headline}</p>
+            <nav class="contact-navigation" aria-labelledby="contact-nav-label">
+              <p id="contact-nav-label">Navigate</p>
+              <ul>
+                {navigation.map(({ label, href, current }) => (
+                  <li><a {href} aria-current={current ? 'page' : undefined}><span class="rising-link">{label}</span></a></li>
+                ))}
+              </ul>
+            </nav>
+            <nav class="contact-links" aria-labelledby="contact-links-label">
+              <p id="contact-links-label">Connect</p>
+              <ul>
+                <li><a href="mailto:hello@danmalarkey.com"><span class="rising-link">Email</span> <LinkArrow destination="external" /></a></li>
+                <li><a href="https://www.linkedin.com/in/danmalarkey/"><span class="rising-link">LinkedIn</span> <LinkArrow destination="external" /></a></li>
+                <li><a href="https://github.com/danmalarkey"><span class="rising-link">GitHub</span> <LinkArrow destination="external" /></a></li>
+              </ul>
+            </nav>
+            <p class="contact-copyright">© {new Date().getFullYear()}</p>
+          </div>
+        </div>
+      </footer>
+      {preview && <div class="grid grid-debug" aria-hidden="true">{Array.from({ length: 12 }, () => <span />)}</div>}
+    </div>
+  </body>
+</html>

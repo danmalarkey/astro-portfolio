@@ -50,6 +50,8 @@ export const organizations = [
   }
 ];
 
+export const organizationLogoScale = [0.87, 1.06, 0.91, 0.91, 1, 0.94, 1.09, 1.12, 1.2, 0.82, 1.3];
+
 export const projects = [
   {
     name: 'insurance',
@@ -251,29 +253,29 @@ export const focus = [
 
 export const engagements = [
   {
-    "title": "Fractional Product Leadership",
-    "cardFit": "When product decisions lack clear ownership, or a growing team needs senior direction, I provide ongoing leadership without the commitment of a full-time executive hire.",
-    "conceptLabel": "Select ongoing partnership",
-    "actorLabel": "an organization seeking fractional product leadership"
+    id: "fractional-product-leadership",
+    title: "Fractional Product & Design Leadership",
+    cardFit: "I work as part of your leadership team, contributing to business and product strategy, leading design, developing talent, and establishing the culture and practices that allow innovation to scale.",
+    conceptLabel: "A design executive on your leadership team.",
   },
   {
-    "title": "Product Strategy",
-    "cardFit": "When a business is exploring new opportunities, reconsidering its product direction, or facing consequential investment decisions, I help establish a vision and determine what's worth pursuing.",
-    "conceptLabel": "Focused advisory",
-    "actorLabel": "a product leader seeking strategic support"
+    id: "product-strategy",
+    title: "Product Strategy",
+    cardFit: "From evaluating new product ideas to reconsidering existing investments, I bring an independent perspective to the decisions that influence commercial viability, market differentiation, and long-term growth.",
+    conceptLabel: "Investments that shape your business.",
   },
   {
-    "title": "Experience Innovation",
-    "cardFit": "When existing products or services limit growth, adoption, or the way people work, I explore new concepts and experiences that create greater value for the business and the people it serves.",
-    "conceptLabel": "Product & service experiences",
-    "actorLabel": "a team exploring product and service experiences"
+    id: "experience-innovation",
+    title: "Experience Innovation",
+    cardFit: "I work with organizations to invent, improve, and reimagine the products, services, and operational experiences through which they create value.",
+    conceptLabel: "Expand the value your business offers.",
   },
   {
-    "title": "AI Enablement",
-    "cardFit": "When organizations are ready to adopt AI but lack the foundations to use it effectively, I help develop the knowledge, systems, capabilities, and working practices needed to design and build with confidence.",
-    "conceptLabel": "Capability & enablement",
-    "actorLabel": "a team developing its AI capabilities"
-  }
+    id: "ai-enablement",
+    title: "AI Enablement",
+    cardFit: "I work directly with leaders and practitioners to integrate AI into their everyday work, developing the knowledge, workflows, and shared practices that enable people to accomplish more with the expertise they already possess.",
+    conceptLabel: "Develop and adopt AI expertise.",
+  },
 ];
 
 export const questions = [

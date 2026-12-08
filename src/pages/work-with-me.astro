@@ -1,0 +1,216 @@
+---
+import { Image } from "astro:assets";
+import EditorialDisclosure from "../components/playground/swiss/EditorialDisclosure.astro";
+import EditorialLinkRows from "../components/playground/swiss/EditorialLinkRows.astro";
+import ExpertiseGraphic from "../components/playground/swiss/ExpertiseGraphic.astro";
+import LinkArrow from "../components/playground/swiss/LinkArrow.astro";
+import SwissHero from "../components/playground/swiss/SwissHero.astro";
+import { base } from "../components/playground/variations/content";
+import SwissLayout from "../components/playground/swiss/SwissLayout.astro";
+import { organizations, organizationLogoScale, projects } from "../components/playground/swiss/home-content";
+import {
+  conversations,
+  deliveryCapabilities,
+  deliveryUrl,
+  inquiry,
+  offerings,
+  selectedExperience,
+  questions,
+  sessionDetails,
+  startingPoints,
+} from "../data/work-with-me";
+import "../styles/work-with-me.css";
+
+const { discovery, advisory } = conversations;
+const expertiseLogoScale: Partial<Record<string, number>> = {
+  Availity: 0.99,
+  Beeline: 0.96,
+  "American Heart Association": 1.32,
+  TEA: 1.02,
+  K9s: 1.04,
+};
+const closingRows = [
+  { ...discovery, details: "25-minute introductory conversation · Complimentary", anchor: "discovery-conversation" },
+  { ...advisory, details: "60-minute working session · $400" },
+];
+---
+
+<SwissLayout
+  page="work-with-me"
+  title="Work with me | Dan Malarkey"
+  description="Strategic advisory, fractional product and design leadership, product strategy, experience innovation, and AI enablement with Dan Malarkey."
+>
+  <div class="work-with-me-page">
+    <SwissHero
+      title="Work with me."
+      layout="photo-right"
+      image={{
+        src: `${base}images/about/board.png`,
+        alt: "Whiteboard with product workflow notes arranged in columns.",
+        width: 1672,
+        height: 941,
+      }}
+    >
+      I work directly with founders, executives, and their teams as they pursue new commercial opportunities, evolve existing products and services, and develop their organizations.
+      <Fragment slot="support">Engage me as part of your leadership team or bring me into a specific initiative.</Fragment>
+    </SwissHero>
+
+    <section class="interval editorial-dark hero-followup" id="ways-to-work" aria-labelledby="expertise-title">
+      <div class="grid work-expertise">
+        <h2 class="editorial-heading work-section-title" id="expertise-title">Areas of expertise.</h2>
+        <div class="expertise-organizations subgrid">
+          <p class="editorial-label" id="expertise-organizations-label">Selected organizations I've worked with</p>
+          <ul class="expertise-organization-logos" aria-labelledby="expertise-organizations-label" role="list">
+            {organizations.map(({ name, logo }, index) => name !== "IPFS" && (
+              <li>
+                <img src={`${base}${logo}`} alt={name} style={`--logo-scale: ${expertiseLogoScale[name] ?? organizationLogoScale[index]}`} loading="lazy" decoding="async" />
+              </li>
+            ))}
+          </ul>
+        </div>
+        {offerings.map(offering => (
+          <article class="work-offering subgrid" id={offering.id} aria-labelledby={`${offering.id}-title`}>
+            <div class="work-offering-position editorial-prose">
+              <h3 class="editorial-label" id={`${offering.id}-title`}>{offering.title}</h3>
+              <p class="editorial-heading">{offering.proposition}</p>
+            </div>
+            <div class="work-offering-art"><ExpertiseGraphic offering={offering.id} /></div>
+            <div class="work-offering-narrative editorial-prose editorial-body">
+              {offering.narrative.map(paragraph => <p>{paragraph}</p>)}
+            </div>
+            <div class="work-offering-capabilities editorial-prose">
+              <h4 class="editorial-title">What we work on</h4>
+              <ul class="work-text-list editorial-body">{offering.focusAreas.map(item => <li>{item}</li>)}</ul>
+            </div>
+            <div class="work-offering-outcome editorial-prose">
+              <h4 class="editorial-title">What you gain</h4>
+              <p class="editorial-body">{offering.outcome}</p>
+            </div>
+            <div class="work-offering-controls subgrid">
+              <EditorialDisclosure label="How we work together">
+                <div class="work-offering-expanded">
+                  <div class="work-offering-engagement editorial-prose">
+                    <h4 class="editorial-title">Engagement</h4>
+                    <p class="editorial-body">{offering.details}</p>
+                  </div>
+                  <div class="work-offering-applications editorial-prose">
+                    <h4 class="editorial-title">Capabilities and applications</h4>
+                    <ul class="work-text-list editorial-body">
+                      {offering.collaboration.map(({ label, description }) => (
+                        <li><strong>{label}</strong>{' '}{description}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div class="work-offering-deliverables editorial-prose">
+                    <h4 class="editorial-title">Potential deliverables</h4>
+                    <p class="editorial-body">These are examples of what our work may produce. The scope of your engagement determines which outputs are appropriate.</p>
+                    <ul class="work-text-list editorial-body">{offering.deliverables.map(item => <li>{item}</li>)}</ul>
+                  </div>
+                </div>
+              </EditorialDisclosure>
+              <a class="editorial-control-row work-commercial-action work-offering-action subgrid" href={inquiry(offering.title, `I'd like to discuss ${offering.title.toLowerCase()}.\n\nOrganization:\nWhat I'd like to explore:`)}>
+                <span><span class="rising-link">{offering.action}</span></span>
+                <span class="editorial-label">{discovery.duration} · {discovery.price}</span>
+                <LinkArrow class="work-arrow" destination="external" roll />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="interval work-stone" id="selected-experience" aria-label="Selected experience">
+      <div class="grid">
+        {selectedExperience.map(({ id, lead, title, body }) => {
+          const visual = projects.find(project => project.name === id && project.featured)?.visual;
+          return (
+            <article class:list={["work-case subgrid", { "work-case--lead": lead }]} id={`experience-${id}`} aria-labelledby={title ? `case-${id}-title` : undefined}>
+              {visual && (
+                <div class="work-case-image" style={visual.position ? { "--case-image-position": visual.position } : undefined}>
+                  {"format" in visual.image
+                    ? <Image src={visual.image} alt={visual.alt} widths={[360, 640, 960]} sizes="(max-width: 43.75rem) 90vw, 40vw" loading="lazy" />
+                    : <img {...visual.image} alt={visual.alt} loading="lazy" decoding="async" />}
+                </div>
+              )}
+              {lead && <p class="work-case-lede">{lead}</p>}
+              <div class="work-case-copy editorial-prose">
+                {title && <h2 class="editorial-title" id={`case-${id}-title`}>{title}</h2>}
+                {body.map(paragraph => <p class="editorial-body">{paragraph}</p>)}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="interval editorial-dark work-advisory" id="strategic-advisory" aria-labelledby="advisory-title">
+      <div class="grid work-advisory-grid">
+        <div class="work-advisory-intro editorial-prose">
+          <p class="editorial-label">Strategic advisory</p>
+          <h2 class="editorial-heading" id="advisory-title">Work through a decision with me.</h2>
+          <p class="editorial-body">Bring a question, an opportunity, or a decision you've been considering. You don't need a formal brief or a fully defined problem. We'll devote an hour to examining it together, drawing on my experience across design, business, and technology.</p>
+        </div>
+        <div class="work-advisory-starting editorial-prose">
+          <h3 class="editorial-title">Possible starting points</h3>
+          <ul class="work-text-list editorial-body">{startingPoints.map(point => <li>{point}</li>)}</ul>
+        </div>
+        <dl class="work-session-terms">
+          <dt class="editorial-label">One-to-one working session</dt>
+          <dd>
+            <span class="editorial-heading">{advisory.price}</span>
+            <span class="editorial-label">{advisory.currency} · {advisory.duration}</span>
+          </dd>
+        </dl>
+        <div class="work-advisory-included editorial-prose">
+          <h3 class="editorial-title">Included</h3>
+          <ul class="work-text-list editorial-body">{sessionDetails.map(detail => <li>{detail}</li>)}</ul>
+          <div class="work-advisory-booking">
+            <a class="primary-button primary-button--outline-on-dark" href={advisory.href} aria-describedby="advisory-booking-note">
+              {[false, true].map(outline => (
+                <span class:list={["primary-button-face", { "primary-button-face--outline": outline }]} aria-hidden={outline ? "true" : undefined}>
+                  <span>Book strategic advisory</span>
+                  <LinkArrow destination="external" />
+                </span>
+              ))}
+            </a>
+            <p class="editorial-label" id="advisory-booking-note">Inquire by email to discuss availability and confirm terms.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work-pathways" aria-label="Ways to engage">
+      <div class="grid work-pathways-grid">
+        <section class="work-pathway" id="working-together" aria-labelledby="faq-title">
+          <h2 class="editorial-heading work-pathway-heading" id="faq-title">Working together.</h2>
+          <div class="work-faq">
+            {questions.map(({ question, answer }) => (
+              <EditorialDisclosure label={question}>
+                <p class="editorial-body">{answer}</p>
+              </EditorialDisclosure>
+            ))}
+          </div>
+        </section>
+        <section class="work-pathway work-stone" id="larger-initiatives" aria-labelledby="delivery-title">
+          <div class="editorial-prose">
+            <h2 class="editorial-heading work-pathway-heading" id="delivery-title">Build digital solutions with us at feature[23].</h2>
+            <p class="editorial-body">Some initiatives require a dedicated team with the breadth of expertise to design, develop, and deliver software.</p>
+            <p class="editorial-body">I'm Chief Product Designer at feature[23], a custom software development partner helping middle-market organizations decide what to build, what to buy, and what's worth owning.</p>
+            <p class="editorial-body">If that's what your initiative requires, I'd be happy to introduce you to our team.</p>
+          </div>
+          <ul class="work-pathway-list work-text-list editorial-body">
+            {deliveryCapabilities.map(capability => <li>{capability}</li>)}
+          </ul>
+          <a class="work-action work-pathway-action" href={deliveryUrl}><span class="rising-link">Explore feature[23]</span><LinkArrow class="work-arrow" destination="external" roll /></a>
+        </section>
+      </div>
+    </section>
+
+    <section class="interval editorial-dark" id="lets-talk" aria-labelledby="talk-title">
+      <div class="grid work-spread">
+        <h2 class="editorial-heading work-section-title" id="talk-title">Let's talk.</h2>
+        <EditorialLinkRows id="work-conversation" rows={closingRows} />
+      </div>
+    </section>
+  </div>
+</SwissLayout>

@@ -1,5 +1,6 @@
 // Settings
 @use "sass:map";
+@use "./settings/rhythm.css";
 @use "./settings/fonts";
 @use "./settings/grid";
 @use "./settings/typography";
@@ -30,15 +31,6 @@
   --radius-panel: 0;
   --radius-visual-panel: 0.125rem;
   --radius-pill: 999rem;
-
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 2.5rem;
-  --spacing-2xl: 3rem;
-  --spacing-3xl: 3.5rem;
-  --spacing-4xl: 4rem;
 
   --size-touch-target-min: 2.75rem;
   --size-focus-ring: 0.125rem;
@@ -632,7 +624,6 @@ main {
   max-width: 100%;
   padding: 0 var(--layout-gutter-desktop);
   font-size: var(--size-body-md);
-  line-height: 1.6;
 
   @media (max-width: 62rem) {
     width: 100%;
@@ -2564,12 +2555,12 @@ main {
 .writing-post-body {
   min-width: 0;
   display: grid;
-  gap: var(--spacing-md);
+  gap: var(--space-content-group);
+  line-height: var(--line-height-reading);
 }
 
 .writing-post-body-block {
-  display: grid;
-  gap: var(--spacing-stack-tight);
+  display: flow-root;
   color: var(--color-writing-post-body-text);
   max-width: var(--size-writing-post-body-max);
 }
@@ -2585,18 +2576,28 @@ main {
 
 .writing-post-body-block p {
   margin: 0;
-  line-height: 1.6;
   font-weight: var(--font-weight-light);
 }
 
 .writing-post-body-block ul {
   margin: 0;
-  padding-left: calc(var(--spacing-sm) + var(--spacing-xs));
-  line-height: 1.55;
+  padding-inline-start: var(--spacing-md);
+}
+
+.writing-post-body-block > :is(h2, p, ul) + :is(p, ul) {
+  margin-block-start: var(--space-paragraph);
+}
+
+.writing-post-body-block > h2 + p {
+  margin-block-start: var(--space-heading-content);
+}
+
+.writing-post-body-block > .writing-post-callout-label + p {
+  margin-block-start: var(--space-label-heading);
 }
 
 .writing-post-body-block li + li {
-  margin-top: calc(var(--spacing-xs) * 0.4);
+  margin-block-start: var(--space-list-item);
 }
 
 .writing-post-body-block--callout {
@@ -3076,7 +3077,6 @@ main {
   margin: 0;
   color: var(--color-writing-post-meta);
   font-size: var(--size-body-md);
-  line-height: 1.45;
   max-width: 44ch;
 }
 
@@ -3120,7 +3120,7 @@ main {
 }
 
 .case-study-block h2 {
-  margin: 0 0 var(--spacing-stack-sm);
+  margin: 0 0 var(--space-heading-content);
   color: var(--color-writing-post-body-heading);
   font-family: var(--font-family-display);
   font-size: var(--size-title-case);
@@ -3155,7 +3155,6 @@ main {
   margin: 0;
   color: var(--color-writing-post-body-heading);
   font-size: var(--size-body-sm);
-  line-height: 1.35;
 }
 
 .case-study-list {
@@ -3163,15 +3162,10 @@ main {
   padding-left: var(--spacing-sm);
   color: var(--color-writing-post-body-text);
   font-size: var(--size-body-sm);
-  line-height: 1.5;
 }
 
 .case-study-list li + li {
-  margin-top: calc(var(--spacing-xs) * 0.65);
-}
-
-.case-study-list--compact li + li {
-  margin-top: calc(var(--spacing-xs) * 0.55);
+  margin-block-start: var(--space-list-item);
 }
 
 .case-study-compare {
@@ -3211,7 +3205,7 @@ main {
 
 .case-study-approach-item {
   display: grid;
-  gap: calc(var(--spacing-xs) * 0.55);
+  gap: var(--space-heading-content);
 }
 
 .case-study-approach-item h3 {
@@ -3226,7 +3220,6 @@ main {
   margin: 0;
   color: var(--color-writing-post-body-text);
   font-size: var(--size-body-sm);
-  line-height: 1.5;
 }
 
 .case-study-outcomes {
@@ -3256,7 +3249,6 @@ main {
   margin: 0;
   color: var(--color-writing-post-body-heading);
   font-size: var(--size-body-sm);
-  line-height: 1.45;
 }
 
 .case-study-block--callout {

@@ -2,6 +2,8 @@ import { writingRoadmapEntries } from '../../../data/writing-roadmap';
 
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
 
+export const fastCompanyArticle = 'https://www.fastcompany.com/91632403/figma-dylan-field-design-ai-wall-street';
+
 export const headline = 'Clarity & vision for teams in motion.';
 export const position = 'Chief Product Designer at feature[23]';
 export const introduction = 'The decisions that shape a business, its products, and the organization behind them? That’s me. I set direction, focus investment, and build the conditions for teams to deliver what’s next.';

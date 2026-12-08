@@ -1,0 +1,114 @@
+---
+interface Props {
+  principle: 'clarity' | 'model' | 'human-activity' | 'standards' | 'rigor' | 'ai';
+  instanceId: string;
+}
+
+const { principle, instanceId } = Astro.props;
+const clipId = `principle-model-${instanceId}`;
+
+const rotations = [
+  [-58, 45, -35, 55, -48, 30],
+  [-45, 34, -22, 40, -31, 22],
+  [-28, 22, -18, 20, -16, 12],
+  [-12, 10, -8, 12, -9, 6],
+  [0, 0, 0, 0, 0, 0],
+  [0, 0, 0, 0, 0, 0],
+];
+
+const moduleRotations = [
+  0, 90, 180,
+  270, 0, 90,
+  180, 270, 0,
+];
+---
+
+<svg class="principle-graphic" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  {principle === 'clarity' && (
+    <g fill="currentColor">
+      {Array.from({ length: 36 }, (_, i) => {
+        const col = i % 6;
+        const row = Math.floor(i / 6);
+        const x = 18 + col * 36;
+        const y = 18 + row * 36;
+
+        return <rect {x} {y} width="25" height="9" transform={`rotate(${rotations[col][row]} ${x + 12.5} ${y + 4.5})`} />;
+      })}
+    </g>
+  )}
+
+  {principle === 'model' && (
+    <g>
+      <defs>
+        <clipPath id={clipId}>
+          <rect x="24" y="24" width="192" height="192" />
+        </clipPath>
+      </defs>
+      <g clip-path={`url(#${clipId})`}>
+        {Array.from({ length: 9 }, (_, i) => (
+          <path d={`M${24 + i * 24} 24 V216 M24 ${24 + i * 24} H216`} stroke="currentColor" stroke-width="1.7" fill="none" />
+        ))}
+        {Array.from({ length: 15 }, (_, i) => (
+          <path d={`M${-144 + i * 24} 216 L${48 + i * 24} 24`} stroke="currentColor" stroke-width="1" fill="none" />
+        ))}
+        <path d="M24 24 H216 L24 216 Z" fill="currentColor" />
+      </g>
+      <rect x="24" y="24" width="192" height="192" fill="none" stroke="currentColor" stroke-width="2" />
+    </g>
+  )}
+
+  {principle === 'human-activity' && (
+    <g>
+      {Array.from({ length: 7 }, (_, i) => (
+        <rect x={24 + i * 28} y="24" width="22" height="192" fill="currentColor" />
+      ))}
+      <circle cx="106" cy="120" r="76" fill="var(--paper)" />
+      <circle cx="106" cy="120" r="43" fill="var(--accent)" />
+    </g>
+  )}
+
+  {principle === 'standards' && (
+    <g fill="none" stroke="currentColor" stroke-width="8">
+      {Array.from({ length: 9 }, (_, i) => (
+        <g transform={`translate(${24 + (i % 3) * 64} ${24 + Math.floor(i / 3) * 64})`}>
+          <g transform={`rotate(${moduleRotations[i]} 30 30)`}>
+            {[12, 24, 36, 48].map(r => <path d={`M0 ${r} A${r} ${r} 0 0 0 ${r} 0`} />)}
+          </g>
+        </g>
+      ))}
+    </g>
+  )}
+
+  {principle === 'rigor' && (
+    <g>
+      <rect x="24" y="24" width="192" height="36" fill="currentColor" />
+      <rect x="24" y="180" width="192" height="36" fill="currentColor" />
+      {[0, 1, 2, 3].map(i => (
+        <g fill="currentColor">
+          <rect x={24 + i * 48} y="60" width="16" height="94" />
+          <rect x={48 + i * 48} y="86" width="16" height="94" />
+        </g>
+      ))}
+      <path d="M24 120 H216" stroke="var(--accent)" stroke-width="1.8" />
+    </g>
+  )}
+
+  {principle === 'ai' && (
+    <g>
+      {[24, 54, 84, 114, 144, 174].map(r => (
+        <path d={`M24 ${216 - r} A${r} ${r} 0 0 1 ${24 + r} 216`} fill="none" stroke="currentColor" stroke-width="15" />
+      ))}
+      <rect x="17" y="209" width="14" height="14" fill="var(--accent)" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .principle-graphic {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    color: var(--text-primary);
+  }
+</style>

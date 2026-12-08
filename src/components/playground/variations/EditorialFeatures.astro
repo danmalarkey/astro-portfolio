@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import EditorialWorkFeature from './EditorialWorkFeature.astro';
 import leadershipWorkshop from '../../../assets/images/playground/editorial/leadership-workshop.webp';
 import leadershipBoard from '../../../assets/images/playground/editorial/leadership-board.webp';
-import { base, catalist } from './content';
+import { base, catalist, fastCompanyArticle } from './content';
 
 const organizations = [
   { name: 'AIDSVu', logo: 'aidsvu.svg' },
@@ -114,7 +114,7 @@ const organizations = [
     <div class="recognition-story">
       <h3>Figma’s Fight for Survival</h3>
       <p>By Clive Thompson</p>
-      <a class="text-link" href="https://apple.news/AKwMKJWsZTmujmSGPZEN_rg">Read on Apple News</a>
+      <a class="text-link" href={fastCompanyArticle}>Read on Fast Company</a>
     </div>
   </div>
 </section>
