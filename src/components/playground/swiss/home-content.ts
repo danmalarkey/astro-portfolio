@@ -274,7 +274,7 @@ export const engagements = [
     id: "ai-enablement",
     title: "AI Enablement",
     cardFit: "I work directly with leaders and practitioners to integrate AI into their everyday work, developing the knowledge, workflows, and shared practices that enable people to accomplish more with the expertise they already possess.",
-    conceptLabel: "Develop and adopt AI expertise.",
+    conceptLabel: "Build AI expertise across your organization.",
   },
 ];
 

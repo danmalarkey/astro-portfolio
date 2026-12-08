@@ -31,7 +31,7 @@ const expertiseLogoScale: Partial<Record<string, number>> = {
 };
 const closingRows = [
   { ...discovery, details: "25-minute introductory conversation · Complimentary", anchor: "discovery-conversation" },
-  { ...advisory, details: "60-minute working session · $400" },
+  { ...advisory, title: advisory.action, details: "60-minute working session · $400" },
 ];
 ---
 
@@ -146,7 +146,7 @@ const closingRows = [
     <section class="interval editorial-dark work-advisory" id="strategic-advisory" aria-labelledby="advisory-title">
       <div class="grid work-advisory-grid">
         <div class="work-advisory-intro editorial-prose">
-          <p class="editorial-label">Strategic advisory</p>
+          <p class="editorial-label">{advisory.title}</p>
           <h2 class="editorial-heading" id="advisory-title">Work through a decision with me.</h2>
           <p class="editorial-body">Bring a question, an opportunity, or a decision you've been considering. You don't need a formal brief or a fully defined problem. We'll devote an hour to examining it together, drawing on my experience across design, business, and technology.</p>
         </div>
@@ -168,7 +168,7 @@ const closingRows = [
             <a class="primary-button primary-button--outline-on-dark" href={advisory.href} aria-describedby="advisory-booking-note">
               {[false, true].map(outline => (
                 <span class:list={["primary-button-face", { "primary-button-face--outline": outline }]} aria-hidden={outline ? "true" : undefined}>
-                  <span>Book strategic advisory</span>
+                  <span>{advisory.action}</span>
                   <LinkArrow destination="external" />
                 </span>
               ))}
@@ -194,9 +194,8 @@ const closingRows = [
         <section class="work-pathway work-stone" id="larger-initiatives" aria-labelledby="delivery-title">
           <div class="editorial-prose">
             <h2 class="editorial-heading work-pathway-heading" id="delivery-title">Build digital solutions with us at feature[23].</h2>
-            <p class="editorial-body">Some initiatives require a dedicated team with the breadth of expertise to design, develop, and deliver software.</p>
-            <p class="editorial-body">I'm Chief Product Designer at feature[23], a custom software development partner helping middle-market organizations decide what to build, what to buy, and what's worth owning.</p>
-            <p class="editorial-body">If that's what your initiative requires, I'd be happy to introduce you to our team.</p>
+            <p class="editorial-body">At feature[23], we help middle-market organizations decide what to build, what to buy, and what's worth owning.</p>
+            <p class="editorial-body">You can engage our design and engineering teams directly through feature[23], from initial exploration through software delivery and ongoing development.</p>
           </div>
           <ul class="work-pathway-list work-text-list editorial-body">
             {deliveryCapabilities.map(capability => <li>{capability}</li>)}

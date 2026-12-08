@@ -16,6 +16,7 @@ export const conversations = {
   },
   advisory: {
     title: 'Strategic advisory',
+    action: 'Request an advisory session',
     duration: '60 minutes',
     price: '$400',
     currency: 'USD',
@@ -79,7 +80,7 @@ export const offerings: Offering[] = [
         description: "Develop the conditions, practices, and working environments that enable people to explore ideas and realize them.",
       },
     ],
-    outcome: "An experienced design executive invested in your organization's performance, the development of your people, and the contribution design makes to your business. Establish the leadership and capabilities needed to sustain a stronger design practice over time.",
+    outcome: "Executive design leadership without the commitment of a full-time hire, providing continuity across the decisions, people, and work that shape your design practice.",
     details: "An ongoing fractional executive relationship. We establish my mandate, responsibilities, involvement in leadership decisions, and time commitment around the needs of your organization.",
     deliverables: [
       "Design department strategy and mandate.",
