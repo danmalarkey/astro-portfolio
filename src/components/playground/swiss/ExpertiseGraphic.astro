@@ -1,0 +1,56 @@
+---
+interface Props {
+  offering: 'fractional-product-leadership' | 'product-strategy' | 'experience-innovation' | 'ai-enablement';
+}
+const { offering } = Astro.props;
+
+const leadershipTiles = [
+  [32, 40, 'muted'], [80, 40, 'paper'], [128, 40, 'muted'], [176, 40, 'muted'],
+  [32, 88, 'paper'], [80, 88, 'muted'], [128, 88, 'muted'], [176, 88, 'paper'],
+  [32, 136, 'muted'], [80, 136, 'muted'], [128, 136, 'paper'], [176, 136, 'muted'],
+] as const;
+const nodes = [[40, 40], [120, 40], [200, 40], [40, 120], [200, 120], [40, 200], [120, 200], [200, 200]];
+---
+
+<svg class="expertise-graphic" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="0 0 240 240">
+  {offering === 'fractional-product-leadership' && (
+    <g>
+      {leadershipTiles.map(([x, y, tone]) => <rect {x} {y} width="35" height="35" fill={tone === 'paper' ? 'currentColor' : 'var(--text-muted-on-paper)'} />)}
+      <rect x="80" y="40" width="35" height="35" fill="var(--accent)" />
+    </g>
+  )}
+  {offering === 'product-strategy' && (
+    <g>
+      {[30, 60, 90, 120, 150, 180, 210].map(y => (
+        <path d={`M35 120 L205 ${y}`} fill="none" stroke={y === 120 ? 'var(--accent)' : 'var(--text-muted-on-paper)'} stroke-width={y === 120 ? 4 : 2} />
+      ))}
+      <circle cx="35" cy="120" r="12" fill="currentColor" />
+      <circle cx="205" cy="120" r="11" fill="var(--accent)" />
+    </g>
+  )}
+  {offering === 'experience-innovation' && (
+    <g>
+      <circle cx="91" cy="120" r="68" fill="none" stroke="currentColor" stroke-width="2" />
+      <circle cx="149" cy="120" r="68" fill="none" stroke="currentColor" stroke-width="2" />
+      <path d="M120 58.5 A68 68 0 0 1 120 181.5 A68 68 0 0 1 120 58.5Z" fill="var(--accent)" />
+      <path d="M120 35V205" stroke="var(--text-muted-on-paper)" stroke-dasharray="3 5" />
+    </g>
+  )}
+  {offering === 'ai-enablement' && (
+    <g>
+      {nodes.map(([x, y]) => <path d={`M${x} ${y} L120 120`} stroke="var(--text-muted-on-paper)" stroke-width="1.5" />)}
+      {nodes.map(([cx, cy]) => <circle {cx} {cy} r="12" fill="currentColor" />)}
+      <circle cx="120" cy="120" r="28" fill="var(--accent)" />
+      <circle cx="120" cy="120" r="41" fill="none" stroke="currentColor" stroke-width="1.5" />
+    </g>
+  )}
+</svg>
+
+<style>
+  .expertise-graphic {
+    display: block;
+    inline-size: 100%;
+    max-inline-size: 15rem;
+    block-size: auto;
+  }
+</style>

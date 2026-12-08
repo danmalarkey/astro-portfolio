@@ -1,0 +1,59 @@
+/* Foundations shared by the Swiss site shell and sections. */
+.swiss {
+  --paper: #f8f7f3;
+  --paper-tinted: #eaeae2;
+  --text-primary-on-paper: #1C1D19;
+  --text-primary: var(--text-primary-on-paper);
+  --text-secondary-on-paper: #50514C;
+  --text-secondary: var(--text-secondary-on-paper);
+  --text-muted-on-paper: #70716B;
+  --text-muted: var(--text-muted-on-paper);
+  --text-on-dark-primary: #f7f5ee;
+  --text-on-dark-secondary: #cfd1c7;
+  --text-on-dark-muted: #b3b5aa;
+  --rule-on-paper: #c0c0b9;
+  --rule: var(--rule-on-paper);
+  --rule-on-dark: #707468;
+  --oxide-red: #C44A35;
+  --accent: #9b3529;
+  --accent-on-dark: color-mix(in srgb, var(--accent) 50%, var(--text-on-dark-primary));
+  --night: #22251f;
+  --interactive-accent: var(--accent);
+  --text-on-interactive-accent: var(--text-on-dark-primary);
+  --spacing-content-gap: clamp(var(--spacing-md), 3vw, var(--spacing-3xl));
+  --spacing-row-gap: clamp(calc(var(--spacing-sm) + var(--spacing-2xs)), 2.7vw, var(--spacing-xl));
+  --size-touch-target-min: 2.75rem;
+  --frame: 83rem;
+  --gutter: clamp(calc(var(--spacing-sm) + var(--spacing-2xs)), 5vw, calc(var(--spacing-4xl) + var(--spacing-xs)));
+  --edge: max(var(--gutter), (100cqw - var(--frame)) / 2);
+  --gap: clamp(var(--spacing-tight), 1.9vw, calc(var(--spacing-md) + var(--spacing-2xs)));
+  --interval: clamp(var(--spacing-3xl), 7.4vw, calc(var(--spacing-4xl) + var(--spacing-2xl)));
+  --editorial-section-padding: calc(var(--spacing-4xl) * 2);
+  --photo-overlap: clamp(var(--spacing-md), 4.3vw, var(--spacing-4xl));
+  --type-engagement-heading: clamp(1.45rem, 2.7vw, 2.65rem);
+  --engagement-panel-inline-padding: clamp(var(--spacing-xl), 4.5cqw, var(--spacing-4xl));
+  --headline: clamp(1.85rem, 3.35vw, 3.55rem);
+  --story: clamp(1.25rem, 2.15vw, 2.2rem);
+  --line-height-display: 1.09;
+  --measure-prose: 62ch;
+  --columns: 12;
+  --tracking: -.023em;
+  --sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --serif: 'Playfair Display', 'Newsreader', Georgia, serif;
+  --weight-regular: 400;
+  --weight-bold: 700;
+  --swiss-motion-responsive: var(--duration-transition-medium, 220ms);
+  --swiss-motion-content: 550ms;
+  --swiss-motion-entrance: 1050ms;
+  --swiss-motion-easing: cubic-bezier(.22, .61, .36, 1);
+
+  @media (max-width: 57rem) {
+    --editorial-section-padding: calc(var(--spacing-2xl) * 2);
+  }
+
+  @media (max-width: 43.75rem) {
+    --columns: 6;
+    --interval: clamp(var(--spacing-2xl), 9vw, calc(var(--spacing-4xl) + var(--spacing-2xs)));
+    --editorial-section-padding: var(--spacing-4xl);
+  }
+}

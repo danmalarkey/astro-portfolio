@@ -1,0 +1,32 @@
+---
+import LinkArrow from './LinkArrow.astro';
+import '../../../styles/editorial-link-rows.css';
+
+interface Props {
+  id: string;
+  rows: readonly { title: string; body?: string; href: string; details?: string; anchor?: string; internal?: boolean }[];
+}
+
+const { id, rows } = Astro.props;
+---
+
+<ul class="editorial-link-rows subgrid" role="list">
+  {rows.map(({ title, body, href, details, anchor, internal }, index) => {
+    const titleId = `${id}-${index + 1}`;
+    const detailsId = details ? `${titleId}-details` : undefined;
+    const bodyId = body ? `${titleId}-description` : undefined;
+    const describedBy = [detailsId, bodyId].filter(Boolean).join(' ') || undefined;
+    return (
+      <li class="editorial-link-row" id={anchor}>
+        <a class="editorial-link-row-link editorial-accent-control subgrid" {href} aria-labelledby={titleId} aria-describedby={describedBy}>
+          <div class="editorial-link-row-heading">
+            <h3 class="editorial-heading" id={titleId}>{title}</h3>
+            {details && <p class="editorial-label" id={detailsId}>{details}</p>}
+          </div>
+          {body && <p class="editorial-body editorial-link-row-body" id={bodyId}>{body}</p>}
+          <LinkArrow class="editorial-link-row-arrow" destination={internal ? "internal" : "external"} roll />
+        </a>
+      </li>
+    );
+  })}
+</ul>

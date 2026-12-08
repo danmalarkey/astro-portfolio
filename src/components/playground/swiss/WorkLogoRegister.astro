@@ -1,14 +1,13 @@
 ---
 import { base } from '../variations/content';
-import { organizations } from './home-content';
+import { organizations, organizationLogoScale } from './home-content';
 
 interface Props {
   id?: string;
 }
 
 const { id = 'work-logo-cells' } = Astro.props;
-const opticalScale = [0.87, 1.06, 0.91, 0.91, 1, 0.94, 1.09, 1.12, 1.2, 0.82, 1.3];
-const logos = organizations.map(({ logo }, index) => ({ src: `${base}${logo}`, scale: opticalScale[index] }));
+const logos = organizations.map(({ logo }, index) => ({ src: `${base}${logo}`, scale: organizationLogoScale[index] }));
 const visibleCount = 6;
 ---
 

@@ -1,0 +1,53 @@
+---
+interface Props {
+  label: string;
+  closeLabel?: string;
+}
+
+const { label, closeLabel } = Astro.props;
+---
+
+<details class="editorial-disclosure">
+  <summary class="editorial-control-row">
+    <span class:list={[closeLabel && 'disclosure-show']}>{label}</span>
+    {closeLabel && <span class="disclosure-hide">{closeLabel}</span>}
+    <span class="disclosure-mark" aria-hidden="true"></span>
+  </summary>
+  <div class="disclosure-content"><slot /></div>
+</details>
+
+<style>
+  .editorial-disclosure { border-block-start: 1px solid var(--rule); }
+  .editorial-disclosure summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  .editorial-disclosure summary::-webkit-details-marker { display: none; }
+  .editorial-disclosure[open] > summary { color: var(--interactive-accent); }
+  .disclosure-mark::before { content: "+"; }
+  .editorial-disclosure[open] .disclosure-mark::before { content: "−"; }
+  .disclosure-hide, .editorial-disclosure[open] .disclosure-show { display: none; }
+  .editorial-disclosure[open] .disclosure-hide { display: inline; }
+  .disclosure-content { padding-block-end: var(--spacing-md); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .editorial-disclosure[open] > .disclosure-content {
+      animation: swiss-opacity-reveal var(--swiss-motion-responsive) var(--swiss-motion-easing);
+    }
+
+    @supports (interpolate-size: allow-keywords) {
+      .editorial-disclosure::details-content {
+        interpolate-size: allow-keywords;
+        block-size: 0;
+        overflow: clip;
+        opacity: 0;
+        transition:
+          block-size var(--swiss-motion-responsive) var(--swiss-motion-easing),
+          opacity var(--swiss-motion-responsive) var(--swiss-motion-easing),
+          content-visibility var(--swiss-motion-responsive) allow-discrete;
+      }
+      .editorial-disclosure[open]::details-content { block-size: auto; opacity: 1; }
+      .editorial-disclosure[open] > .disclosure-content { animation: none; }
+    }
+  }
+</style>

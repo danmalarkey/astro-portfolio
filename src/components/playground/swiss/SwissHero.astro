@@ -1,0 +1,46 @@
+---
+interface Props {
+  title: string;
+  label?: string;
+  image: {
+    src: string;
+    alt: string;
+    width: number;
+    height: number;
+  };
+  layout?: 'photo-left' | 'photo-right';
+}
+
+const { title, label, image, layout } = Astro.props;
+const { src, alt, width, height } = image;
+---
+
+<script is:inline>
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    const page = document.documentElement;
+    page.dataset.heroMotion = 'pending';
+    setTimeout(() => {
+      if (page.dataset.heroMotion === 'pending') delete page.dataset.heroMotion;
+    }, 1100);
+  }
+</script>
+<section class:list={['hero', layout && `hero--${layout}`]} aria-labelledby="hero-title">
+  <svg class="line-mask" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs><clipPath id="hero-line-mask" /></defs>
+  </svg>
+  <div class="hero-grid grid">
+    <h1 id="hero-title">{title}</h1>
+    <div class="hero-context">
+      {label && <p class="hero-position">{label}</p>}
+      <p class="hero-intro"><slot /></p>
+      {Astro.slots.has('support') && <p class="hero-intro hero-intro--continued"><slot name="support" /></p>}
+    </div>
+    <figure class="hero-photo">
+      <img {src} {alt} {width} {height} fetchpriority="high" loading="eager" />
+    </figure>
+  </div>
+</section>
+
+<script>
+  import './hero-motion';
+</script>

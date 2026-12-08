@@ -2,6 +2,7 @@
 import '../../components/playground/fonts.css';
 import Starfield from '../../components/playground/Starfield.astro';
 import VariationSwitcher from '../../components/playground/VariationSwitcher.astro';
+import { fastCompanyArticle } from '../../components/playground/variations/content';
 
 const hasHeroGraphic = Astro.slots.has('hero-graphic');
 
@@ -117,7 +118,7 @@ const work = [
           <article class="recognition split">
             <p class="label">Fast Company interview</p>
             <div>
-              <h3><a href="https://apple.news/AKwMKJWsZTmujmSGPZEN_rg">Figma’s Fight for Survival</a></h3>
+              <h3><a href={fastCompanyArticle}>Figma’s Fight for Survival</a></h3>
               <p class="muted">By Clive Thompson · Winter 2026/2027</p>
             </div>
           </article>

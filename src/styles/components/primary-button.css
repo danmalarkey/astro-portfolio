@@ -1,0 +1,144 @@
+.swiss .primary-button {
+  --primary-button-background: var(--night);
+  --primary-button-text: var(--paper);
+  --primary-button-hover: var(--accent);
+  --primary-button-active: color-mix(in srgb, var(--primary-button-hover) 75%, var(--night));
+  --primary-button-fill: var(--primary-button-background);
+
+  appearance: none;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-tight);
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  min-block-size: var(--size-touch-target-min);
+  padding: var(--spacing-tight) var(--spacing-md);
+  border: .0625rem solid var(--primary-button-border, var(--primary-button-fill));
+  border-radius: 0;
+  background-color: var(--primary-button-fill);
+  color: var(--primary-button-text);
+  font: var(--weight-regular) 1rem / var(--line-height-body) var(--sans);
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.swiss :is(.primary-button--on-dark, .primary-button--outline-on-dark) {
+  --primary-button-background: var(--paper);
+  --primary-button-text: var(--night);
+}
+
+.swiss .primary-button--on-dark {
+  /* Keep the text color consistent through the paper-to-accent transition. */
+  --primary-button-hover: var(--accent-on-dark);
+  --primary-button-active: color-mix(in srgb, var(--primary-button-hover) 90%, var(--night));
+}
+
+.swiss .primary-button--outline-on-dark {
+  --primary-button-hover: var(--primary-button-background);
+  --primary-button-active: var(--primary-button-background);
+  position: relative;
+}
+
+.swiss .primary-button-face {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: inherit;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+/* Reveal an opaque face so the fill and its contrasting label move together. */
+.swiss .primary-button-face--outline {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  padding: inherit;
+  background-color: var(--night);
+  color: var(--paper);
+  clip-path: inset(var(--primary-button-outline-clip, 100%) 0 0);
+  pointer-events: none;
+}
+
+.swiss :is(.primary-button, .primary-button-face) > svg {
+  flex: none;
+  inline-size: var(--spacing-sm);
+  block-size: var(--spacing-sm);
+}
+
+.swiss .primary-button:focus-visible {
+  outline: .125rem solid var(--primary-button-background);
+  outline-offset: var(--spacing-2xs);
+}
+
+.swiss .primary-button:not(:disabled, [aria-busy="true"]):focus-visible {
+  --primary-button-fill: var(--primary-button-hover);
+}
+
+.swiss .primary-button--outline-on-dark:not(:disabled, [aria-busy="true"]):is(:focus-visible, :active) {
+  --primary-button-outline-clip: 0%;
+  --primary-button-border: var(--text-on-dark-secondary);
+}
+
+.swiss .primary-button--outline-on-dark:not(:disabled, [aria-busy="true"]):active > .primary-button-face--outline {
+  background-color: color-mix(in srgb, var(--night) 90%, var(--paper));
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swiss .primary-button {
+    transition:
+      background-color var(--swiss-motion-responsive) var(--swiss-motion-easing),
+      border-color var(--swiss-motion-responsive) var(--swiss-motion-easing);
+  }
+  .swiss .primary-button-face--outline {
+    transition:
+      clip-path var(--swiss-motion-responsive) var(--swiss-motion-easing),
+      background-color var(--swiss-motion-responsive) var(--swiss-motion-easing);
+  }
+}
+
+@media (hover: hover) {
+  .swiss .primary-button:not(:disabled, [aria-busy="true"]):hover {
+    --primary-button-fill: var(--primary-button-hover);
+  }
+  .swiss .primary-button--outline-on-dark:not(:disabled, [aria-busy="true"]):hover {
+    --primary-button-outline-clip: 0%;
+    --primary-button-border: var(--text-on-dark-secondary);
+  }
+}
+
+.swiss .primary-button:not(:disabled, [aria-busy="true"]):active {
+  --primary-button-fill: var(--primary-button-active);
+}
+
+.swiss button.primary-button:is(:disabled, [aria-busy="true"]) {
+  background-color: color-mix(in srgb, var(--primary-button-background) 80%, var(--primary-button-text));
+  border-color: transparent;
+  cursor: not-allowed;
+  transition: none;
+}
+
+.swiss button.primary-button[aria-busy="true"] { cursor: progress; }
+
+@media (forced-colors: active) {
+  .swiss .primary-button-face--outline { display: none; }
+  .swiss .primary-button {
+    background-color: ButtonFace;
+    border-color: ButtonText;
+    color: ButtonText;
+    transition: none;
+  }
+  .swiss .primary-button:not(:disabled, [aria-busy="true"]):is(:hover, :active) {
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+  }
+  .swiss .primary-button:focus-visible { outline-color: Highlight; }
+  .swiss button.primary-button:is(:disabled, [aria-busy="true"]) {
+    border-color: GrayText;
+    color: GrayText;
+  }
+}

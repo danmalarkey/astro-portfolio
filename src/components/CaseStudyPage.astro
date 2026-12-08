@@ -118,7 +118,7 @@ const withBase = (path: string) => `${baseUrl}${path.startsWith('/') ? path.slic
             {beforeRows.length > 0 && (
               <section class="case-study-compare-col" role="listitem" aria-label="Before">
                 <p class="case-study-compare-label">Before</p>
-                <ul class="case-study-list case-study-list--compact">
+                <ul class="case-study-list">
                   {beforeRows.map((item) => <li>{item}</li>)}
                 </ul>
               </section>
@@ -126,7 +126,7 @@ const withBase = (path: string) => `${baseUrl}${path.startsWith('/') ? path.slic
             {afterRows.length > 0 && (
               <section class="case-study-compare-col" role="listitem" aria-label="After">
                 <p class="case-study-compare-label">After</p>
-                <ul class="case-study-list case-study-list--compact">
+                <ul class="case-study-list">
                   {afterRows.map((item) => <li>{item}</li>)}
                 </ul>
               </section>
@@ -135,7 +135,7 @@ const withBase = (path: string) => `${baseUrl}${path.startsWith('/') ? path.slic
           {howRows.length > 0 && (
             <div class="case-study-how">
               <p class="case-study-compare-label">How it changed</p>
-              <ul class="case-study-list case-study-list--compact">
+              <ul class="case-study-list">
                 {howRows.map((item) => <li>{item}</li>)}
               </ul>
             </div>
@@ -174,7 +174,7 @@ const withBase = (path: string) => `${baseUrl}${path.startsWith('/') ? path.slic
       {evidenceNotes.length > 0 && (
         <section class="case-study-block case-study-block--callout">
           <p class="writing-post-callout-label">Artifact plan (placeholder)</p>
-          <ul class="case-study-list case-study-list--compact">
+          <ul class="case-study-list">
             {evidenceNotes.map((item) => <li>{item}</li>)}
           </ul>
         </section>

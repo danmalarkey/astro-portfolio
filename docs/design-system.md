@@ -26,6 +26,10 @@ Provide a single source of truth for visual decisions, interaction patterns, acc
 Core site tokens are defined in `src/styles/global.scss` under `:root`.
 The landing-page language is captured as reusable foundation tokens in `src/styles/settings/_visual-language.scss`.
 
+The Swiss homepage and About page load [Swiss tokens](../src/styles/settings/swiss-tokens.css) through their shared layout. The tokens cover paper and charcoal surfaces, text and divider colors, typography, spacing, the responsive grid, and motion. They apply within `.swiss`.
+
+Swiss link fills and control states use `--interactive-accent` for the current surface. Text over that fill uses `--text-on-interactive-accent`. Charcoal sections switch both tokens together, and paper panels inside those sections restore the paper pair.
+
 - `--color-background-canvas`: Primary page background
 - `--color-background-surface`: Primary elevated surface
 - `--color-background-surface-alt`: Secondary elevated surface
@@ -68,6 +72,28 @@ Use spacing tokens for margins, paddings, and gaps whenever practical.
 - Font weight tokens: `--font-weight-light`, `--font-weight-regular`, `--font-weight-medium`, `--font-weight-semibold`, `--font-weight-bold`
 - Keep heading hierarchy semantic (`h1 -> h2 -> h3`)
 - Avoid fixed pixel typography; use REM and clamp patterns.
+
+### Vertical rhythm
+
+The [shared rhythm tokens](../src/styles/settings/rhythm.css) are loaded by both site layouts. Paragraphs and list items inherit `--line-height-body`. Long-form articles use `--line-height-reading` for both.
+
+| Relationship | Token | Default |
+| --- | --- | --- |
+| Label to heading | `--space-label-heading` | `0.5rem` |
+| Heading to its content | `--space-heading-content` | `0.75rem` |
+| Paragraph to paragraph | `--space-paragraph` | `1rem` |
+| Item to item in a prose list | `--space-list-item` | `0.25rem` |
+| Related content groups | `--space-content-group` | `1.5rem` |
+
+The Swiss `.editorial-prose` pattern applies the local text relationships to its direct children. Use the section grid to set larger spacing with `--spacing-content-gap` or the page interval. Assign each transition to a single margin or gap.
+
+### Swiss primary button
+
+Use the [primary button style](../src/styles/components/primary-button.css) for prominent commercial actions or task completion. Apply `.primary-button` on light surfaces and add `.primary-button--on-dark` on charcoal surfaces. Use an anchor for a destination and a native button for an in-page action. An optional `LinkArrow` sits inside the control.
+
+The `.primary-button--outline-on-dark` variant starts with paper fill. Hover and keyboard focus reveal a charcoal face with paper text. Render matching content in two `.primary-button-face` elements. Add `.primary-button-face--outline` and `aria-hidden="true"` to the second face.
+
+For an unavailable native button, set `disabled`. While a task is pending, use `disabled` and `aria-busy="true"` and update the label to describe the pending action. The shared style supplies the state colors, focus ring, and reduced-motion behavior.
 
 ## Visual Language Tokens
 

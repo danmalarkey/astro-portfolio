@@ -1,4 +1,4 @@
-import { base, catalist } from '../variations/content';
+import { base, catalist, fastCompanyArticle } from '../variations/content';
 
 type Classification = 'Ideas' | 'Products' | 'Practice' | 'Research' | 'Press';
 
@@ -24,9 +24,9 @@ export const explorations: [Exploration, ...Exploration[]] = [
       height: 1252,
       position: 'center top',
     },
-    href: 'https://apple.news/AKwMKJWsZTmujmSGPZEN_rg',
+    href: fastCompanyArticle,
     destination: 'external',
-    linkLabel: 'Read on Apple News',
+    linkLabel: 'Read on Fast Company',
   },
   {
     classification: 'Products',
