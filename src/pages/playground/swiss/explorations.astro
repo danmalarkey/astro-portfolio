@@ -1,5 +1,6 @@
 ---
 import ExplorationEntry from '../../../components/playground/swiss/ExplorationEntry.astro';
+import RisingLinkText from '../../../components/playground/swiss/RisingLinkText.astro';
 import { explorations } from '../../../components/playground/swiss/explorations';
 import { base } from '../../../components/playground/variations/content';
 import '../../../components/playground/swiss/swiss.css';
@@ -19,7 +20,7 @@ import '../../../components/playground/swiss/swiss.css';
       <div class="grid">
         <header class="explorations-heading subgrid">
           <h1 id="explorations-title">Explorations</h1>
-          <a href={`${base}playground/swiss/#explorations`}><span aria-hidden="true">←</span> <span class="rising-link">Back to Swiss</span></a>
+          <a href={`${base}playground/swiss/#explorations`}><span aria-hidden="true">←</span> <RisingLinkText>Back to Swiss</RisingLinkText></a>
         </header>
         {explorations.map(entry => <ExplorationEntry entry={entry} heading="h2" />)}
       </div>

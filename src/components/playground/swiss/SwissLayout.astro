@@ -4,6 +4,8 @@ import Switcher from '../VariationSwitcher.astro';
 import { base, headline } from '../variations/content';
 import { workWithMePath } from '../../../data/work-with-me';
 import LinkArrow from './LinkArrow.astro';
+import MobileNavigation from './MobileNavigation.astro';
+import RisingLinkText from './RisingLinkText.astro';
 import './swiss.css';
 
 interface Props {
@@ -17,12 +19,17 @@ interface Props {
 const { title, description, home = false, page, preview = false } = Astro.props;
 const url = (path: string) => base + path;
 const homePath = home ? '' : base;
-const navigation = [
-  { label: 'Selected work', href: `${homePath}#work` },
-  { label: 'About', href: url('about/'), current: page === 'about' },
-  { label: 'Work with me', href: workWithMePath, current: page === 'work-with-me' },
-  { label: 'Explorations', href: `${homePath}#explorations` },
-  { label: 'Contact', href: '#contact' },
+const selectedWork = { label: 'Selected work', href: `${homePath}#work` };
+const about = { label: 'About', href: url('about/'), current: page === 'about' };
+const workWithMe = { label: 'Work with me', href: workWithMePath, current: page === 'work-with-me' };
+const explorations = { label: 'Explorations', href: `${homePath}#explorations` };
+const contact = { label: 'Contact', href: '#contact' };
+const navigation = [selectedWork, about, workWithMe, explorations, contact];
+const mobilePages = [{ label: 'Home', href: home ? '#top' : base, current: home }, about, workWithMe];
+const connectLinks = [
+  { label: 'Email', href: 'mailto:hello@danmalarkey.com' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danmalarkey/' },
+  { label: 'GitHub', href: 'https://github.com/danmalarkey' },
 ];
 ---
 
@@ -39,7 +46,7 @@ const navigation = [
     {!preview && <GoogleAnalytics />}
   </head>
   <body class="swiss">
-    <a class="skip" href="#main"><span class="rising-link">Skip to content</span></a>
+    <a class="skip" href="#main"><RisingLinkText>Skip to content</RisingLinkText></a>
     {preview && <Switcher current="swiss" />}
     <div class="canvas">
       <header class="site-mast grid" id="top">
@@ -48,9 +55,10 @@ const navigation = [
         </a>
         <nav aria-label="Primary">
           {navigation.map(({ label, href, current }) => (
-            <a {href} aria-current={current ? 'page' : undefined}><span class="rising-link">{label}</span></a>
+            <a {href} aria-current={current ? 'page' : undefined}><RisingLinkText>{label}</RisingLinkText></a>
           ))}
         </nav>
+        <MobileNavigation pages={mobilePages} shortcuts={[selectedWork, explorations, contact]} connect={connectLinks} />
         {preview && (
           <label class="grid-toggle" hidden>
             <input type="checkbox" />
@@ -79,16 +87,16 @@ const navigation = [
               <p id="contact-nav-label">Navigate</p>
               <ul>
                 {navigation.map(({ label, href, current }) => (
-                  <li><a {href} aria-current={current ? 'page' : undefined}><span class="rising-link">{label}</span></a></li>
+                  <li><a {href} aria-current={current ? 'page' : undefined}><RisingLinkText>{label}</RisingLinkText></a></li>
                 ))}
               </ul>
             </nav>
             <nav class="contact-links" aria-labelledby="contact-links-label">
               <p id="contact-links-label">Connect</p>
               <ul>
-                <li><a href="mailto:hello@danmalarkey.com"><span class="rising-link">Email</span> <LinkArrow destination="external" /></a></li>
-                <li><a href="https://www.linkedin.com/in/danmalarkey/"><span class="rising-link">LinkedIn</span> <LinkArrow destination="external" /></a></li>
-                <li><a href="https://github.com/danmalarkey"><span class="rising-link">GitHub</span> <LinkArrow destination="external" /></a></li>
+                {connectLinks.map(({ label, href }) => (
+                  <li><a {href}><RisingLinkText>{label}</RisingLinkText> <LinkArrow destination="external" /></a></li>
+                ))}
               </ul>
             </nav>
             <p class="contact-copyright">© {new Date().getFullYear()}</p>

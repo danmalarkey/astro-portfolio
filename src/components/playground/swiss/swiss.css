@@ -35,7 +35,13 @@ body.swiss {
 .swiss {
   :where(h1, h2, h3, h4, p, figure, ul, ol) { margin: 0; }
   :where(h1, h2, h3) { font-weight: var(--weight-regular); letter-spacing: var(--tracking); line-height: 1.04; }
-  :where(a) { color: inherit; text-decoration-style: dotted; text-underline-offset: .24em; }
+  :where(a) {
+    color: inherit;
+    text-decoration-style: dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
+    text-underline-offset: .24em;
+  }
+  :where(a:hover, a:focus-visible) { text-decoration-color: currentColor; }
   :where(a:hover) { text-decoration-thickness: .12em; }
   :where(:focus-visible) { outline: 2px solid currentColor; outline-offset: 4px; }
   :where(img) { display: block; max-width: 100%; }
@@ -45,6 +51,7 @@ body.swiss {
   .rising-link {
     --swiss-link-fill: 0%;
     text-decoration: underline dotted;
+    text-decoration-color: color-mix(in srgb, currentColor 50%, transparent);
     text-underline-offset: .24em;
   }
   a:focus-visible .rising-link {
@@ -61,14 +68,17 @@ body.swiss {
     .rising-link {
       /* Both color boundaries move together so the text stays readable mid-wipe. */
       background-image:
-        linear-gradient(to top, var(--text-on-interactive-accent) var(--swiss-link-fill), currentColor 0),
-        linear-gradient(to top, var(--interactive-accent) var(--swiss-link-fill), transparent 0);
+        linear-gradient(to top, var(--text-on-dark-primary) var(--swiss-link-fill), currentColor 0),
+        linear-gradient(var(--accent), var(--accent));
       background-clip: text, border-box;
+      background-size: 100% 100%, 100% var(--swiss-link-fill);
+      background-position: left bottom;
+      background-repeat: no-repeat;
       -webkit-text-fill-color: transparent;
       -webkit-box-decoration-break: clone;
       box-decoration-break: clone;
       text-decoration-line: var(--swiss-link-underline, underline);
-      text-decoration-color: color-mix(in srgb, currentColor calc(100% - var(--swiss-link-fill)), transparent);
+      text-decoration-color: color-mix(in srgb, currentColor calc(50% - var(--swiss-link-fill) / 2), transparent);
     }
     @media (prefers-reduced-motion: no-preference) {
       .rising-link { transition: --swiss-link-fill var(--duration-transition-interactive-bg) var(--easing-standard); }
@@ -153,7 +163,7 @@ body.swiss {
   }
 
   .identity img { flex: none; filter: brightness(0); }
-  .site-mast nav {
+  .site-mast > nav {
     grid-column: 7 / -1;
     display: flex;
     justify-content: start;
@@ -161,7 +171,8 @@ body.swiss {
     column-gap: var(--gap);
     font-size: .875rem;
   }
-  .site-mast nav a, .grid-toggle { display: inline-flex; align-items: center; min-height: var(--size-touch-target-min); }
+  .site-mast > nav a, .grid-toggle { display: inline-flex; align-items: center; min-height: var(--size-touch-target-min); }
+  .site-mast > .mobile-navigation-toggle { display: none; }
   .grid-toggle { grid-column: 11 / -1; justify-self: end; gap: var(--spacing-xs); font-size: .8125rem; color: var(--text-secondary); cursor: pointer; }
   .grid-toggle[hidden], & > .variations { display: none; }
   .grid-toggle input { margin: 0; accent-color: var(--accent); }
@@ -462,7 +473,6 @@ body.swiss {
   }
   .editorial-dark, .explorations, .shelf, .engagement-panel--contact {
     --interactive-accent: var(--accent-on-dark);
-    --text-on-interactive-accent: var(--night);
   }
   .hero-followup, .hero-followup--overlap {
     --followup-overlap: var(--hero-photo-overlap, var(--photo-overlap));
@@ -871,7 +881,7 @@ body.swiss {
   @media (max-width: 57rem) {
     .contact-name { margin-block-start: var(--spacing-4xl); }
     .site-mast { display: flex; }
-    .site-mast nav a { min-inline-size: var(--size-touch-target-min); }
+    .site-mast > nav a { min-inline-size: var(--size-touch-target-min); }
     .hero h1 { grid-column: 1 / -1; font-size: clamp(3.1rem, 8.35vw, 8.2rem); text-wrap: wrap; }
     .hero-context {
       grid-column: 1 / 11;
@@ -887,6 +897,10 @@ body.swiss {
   @media (max-width: 43.75rem) {
     .grid-debug span:nth-child(n + 7) { display: none; }
     .site-mast { padding-block: var(--spacing-xs); }
+    .site-mast:has(> .mobile-navigation-toggle:not([hidden])) > nav {
+      display: none;
+    }
+    .site-mast > .mobile-navigation-toggle:not([hidden]) { display: inline-flex; }
     .hero h1 { font-size: clamp(2.85rem, 10.9vw, 5.3rem); }
     .hero-context { grid-column: 1 / -1; }
     .hero-photo { height: clamp(13rem, 59vw, 21rem); }
@@ -979,10 +993,7 @@ body.swiss {
     .contact-availability, .contact-links { grid-column: 4 / -1; }
     .contact-directory nav { grid-row: 2; }
     .contact-copyright { grid-column: 1 / -1; grid-row: 3; }
-    .contact-directory a {
-      min-inline-size: var(--size-touch-target-min);
-      min-block-size: var(--size-touch-target-min);
-    }
+    .contact-directory a { display: flex; }
   }
 }
 

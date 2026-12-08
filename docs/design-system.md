@@ -28,7 +28,7 @@ The landing-page language is captured as reusable foundation tokens in `src/styl
 
 The Swiss homepage and About page load [Swiss tokens](../src/styles/settings/swiss-tokens.css) through their shared layout. The tokens cover paper and charcoal surfaces, text and divider colors, typography, spacing, the responsive grid, and motion. They apply within `.swiss`.
 
-Swiss link fills and control states use `--interactive-accent` for the current surface. Text over that fill uses `--text-on-interactive-accent`. Charcoal sections switch both tokens together, and paper panels inside those sections restore the paper pair.
+Rising links use the oxide `--accent` fill with `--text-on-dark-primary` text on both paper and charcoal. Editorial controls use `--interactive-accent` as a foreground color matched to the surface.
 
 - `--color-background-canvas`: Primary page background
 - `--color-background-surface`: Primary elevated surface

@@ -49,7 +49,6 @@
   }
   .work-offering {
     --interactive-accent: var(--accent);
-    --text-on-interactive-accent: var(--text-on-dark-primary);
     --text-primary: var(--text-primary-on-paper);
     --text-secondary: var(--text-secondary-on-paper);
     --text-muted: var(--text-secondary-on-paper);

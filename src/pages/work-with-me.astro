@@ -4,6 +4,7 @@ import EditorialDisclosure from "../components/playground/swiss/EditorialDisclos
 import EditorialLinkRows from "../components/playground/swiss/EditorialLinkRows.astro";
 import ExpertiseGraphic from "../components/playground/swiss/ExpertiseGraphic.astro";
 import LinkArrow from "../components/playground/swiss/LinkArrow.astro";
+import RisingLinkText from "../components/playground/swiss/RisingLinkText.astro";
 import SwissHero from "../components/playground/swiss/SwissHero.astro";
 import { base } from "../components/playground/variations/content";
 import SwissLayout from "../components/playground/swiss/SwissLayout.astro";
@@ -97,19 +98,21 @@ const closingRows = [
                     <h4 class="editorial-title">Capabilities and applications</h4>
                     <ul class="work-text-list editorial-body">
                       {offering.collaboration.map(({ label, description }) => (
-                        <li><strong>{label}</strong>{' '}{description}</li>
+                        <li>{label && <><strong>{label}</strong>{' '}</>}{description}</li>
                       ))}
                     </ul>
                   </div>
-                  <div class="work-offering-deliverables editorial-prose">
-                    <h4 class="editorial-title">Potential deliverables</h4>
-                    <p class="editorial-body">These are examples of what our work may produce. The scope of your engagement determines which outputs are appropriate.</p>
-                    <ul class="work-text-list editorial-body">{offering.deliverables.map(item => <li>{item}</li>)}</ul>
-                  </div>
+                  {offering.deliverables && (
+                    <div class="work-offering-deliverables editorial-prose">
+                      <h4 class="editorial-title">Potential deliverables</h4>
+                      <p class="editorial-body">These are examples of what our work may produce. The scope of your engagement determines which outputs are appropriate.</p>
+                      <ul class="work-text-list editorial-body">{offering.deliverables.map(item => <li>{item}</li>)}</ul>
+                    </div>
+                  )}
                 </div>
               </EditorialDisclosure>
               <a class="editorial-control-row work-commercial-action work-offering-action subgrid" href={inquiry(offering.title, `I'd like to discuss ${offering.title.toLowerCase()}.\n\nOrganization:\nWhat I'd like to explore:`)}>
-                <span><span class="rising-link">{offering.action}</span></span>
+                <RisingLinkText>{offering.action}</RisingLinkText>
                 <span class="editorial-label">{discovery.duration} · {discovery.price}</span>
                 <LinkArrow class="work-arrow" destination="external" roll />
               </a>
@@ -200,7 +203,7 @@ const closingRows = [
           <ul class="work-pathway-list work-text-list editorial-body">
             {deliveryCapabilities.map(capability => <li>{capability}</li>)}
           </ul>
-          <a class="work-action work-pathway-action" href={deliveryUrl}><span class="rising-link">Explore feature[23]</span><LinkArrow class="work-arrow" destination="external" roll /></a>
+          <a class="work-action work-pathway-action" href={deliveryUrl}><RisingLinkText>Explore feature[23]</RisingLinkText><LinkArrow class="work-arrow" destination="external" roll /></a>
         </section>
       </div>
     </section>

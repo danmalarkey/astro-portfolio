@@ -30,10 +30,10 @@ interface Offering {
   proposition: string;
   narrative: string[];
   focusAreas: string[];
-  collaboration: { label: string; description: string }[];
+  collaboration: { label?: string; description: string }[];
   outcome: string;
   details: string;
-  deliverables: string[];
+  deliverables?: string[];
   action: string;
 }
 
@@ -44,7 +44,7 @@ export const offerings: Offering[] = [
     proposition: "A design executive on your leadership team.",
     narrative: [
       "I work as part of your leadership team, bringing design expertise into the commercial, product, and organizational decisions that shape your company.",
-      "Whether you're establishing a design function, developing an existing department, or navigating a period of growth, I provide executive leadership while remaining connected to the people and work responsible for realizing your ambitions.",
+      "I bring clarity by questioning established assumptions and introducing new perspectives. I help set a vision, improve how organizations operate, and develop strategies that support innovation and growth.",
     ],
     focusAreas: [
       "Executive design leadership and strategy.",
@@ -97,53 +97,40 @@ export const offerings: Offering[] = [
     title: "Product Strategy",
     proposition: "Investments that shape your business.",
     narrative: [
-      "I work with leaders making consequential decisions about new commercial opportunities, existing products, and investments in technology.",
-      "Together, we examine the market, the opportunity, the people it serves, and the organizational conditions required to make it successful.",
+      "I help leaders determine where investments in products and technology can have the greatest impact, whether that's improving operational performance, expanding existing offerings, or creating new sources of revenue.",
+      "Together, we explore what's worth investing in, how it fits within the broader business strategy, and what it takes to make that investment successful over time.",
     ],
     focusAreas: [
-      "Market and commercial opportunity analysis.",
-      "Product vision and competitive positioning.",
-      "Value propositions and business models.",
-      "Build, buy, or partner evaluations.",
-      "Product portfolio and commercial viability assessments.",
-      "Investment priorities and strategic roadmaps.",
+      "Business and product opportunity analysis.",
+      "Product vision and strategic direction.",
+      "Team and stakeholder alignment.",
+      "Commercial and operational value creation.",
+      "Investment prioritization and resource allocation.",
+      "Product portfolio and lifecycle strategy.",
+      "Strategic roadmaps and measures of success.",
     ],
     collaboration: [
       {
-        label: "Market and opportunity analysis.",
-        description: "Examine customer needs, competitive offerings, market conditions, and overlooked sources of commercial value.",
+        description: "Examine how existing and prospective products contribute to the objectives of the business.",
       },
       {
-        label: "Product vision and positioning.",
-        description: "Establish who a product serves, the value it provides, and how it can distinguish itself in the market.",
+        description: "Build a shared understanding of the product vision among leadership, stakeholders, and the teams responsible for it.",
       },
       {
-        label: "Commercial viability.",
-        description: "Explore value propositions, business models, revenue opportunities, adoption considerations, and the assumptions behind them.",
+        description: "Help teams focus on opportunities with the greatest potential impact, determining what to pursue, defer, or say no to.",
       },
       {
-        label: "Strategic alternatives.",
-        description: "Determine whether to build, buy, partner, evolve an existing platform, or discontinue an investment. For a platform replacement, we can compare which capabilities you need to own, how each option fits your operations, and what a transition would involve.",
+        description: "Evaluate competing priorities against available resources, organizational capabilities, and business objectives.",
       },
       {
-        label: "Product portfolio evaluation.",
-        description: "Examine how existing and proposed offerings contribute to the broader objectives of the organization.",
+        description: "Establish measures of success that reflect the intended value of a product, rather than simply measuring delivery.",
       },
       {
-        label: "Investment priorities.",
-        description: "Establish which opportunities warrant further exploration, where to allocate resources, and what evidence is needed before committing.",
+        description: "Revisit strategic decisions as new evidence emerges, circumstances change, or assumptions prove incorrect.",
       },
     ],
     outcome: "A defensible basis for making product and investment decisions, with a clearer understanding of what to pursue, where to allocate resources, and what needs to be true for an investment to succeed.",
     details: "A focused strategic engagement involving the relevant decision-makers and practitioners. The research, exploration, and evaluation are shaped by the maturity of the opportunity and the significance of the investment.",
-    deliverables: [
-      "Market and opportunity assessments.",
-      "Product vision and strategy.",
-      "Value propositions and business model concepts.",
-      "Build, buy, or partner recommendations.",
-      "Investment priorities and strategic roadmaps.",
-      "Validation strategies and success criteria.",
-    ],
     action: "Discuss your strategy",
   },
   {
@@ -151,8 +138,8 @@ export const offerings: Offering[] = [
     title: "Experience Innovation",
     proposition: "Expand the value your business offers.",
     narrative: [
-      "I work with organizations looking to invent new products and services, differentiate existing offerings, or fundamentally improve how people experience their operations.",
-      "By examining human activities and the concepts that shape them, we can discover opportunities that conventional approaches to product and service improvement may overlook.",
+      "I approach experience through the relationship between people, the business, and the products and services that connect them. Understanding this relationship reveals opportunities for innovation that examining any one of them in isolation might overlook.",
+      "I explore how we can improve what people are able to accomplish, how effectively a business serves them, and the value the business derives from those experiences.",
     ],
     focusAreas: [
       "Human activity and experience research.",
@@ -205,8 +192,8 @@ export const offerings: Offering[] = [
     title: "AI Enablement",
     proposition: "Build AI expertise across your organization.",
     narrative: [
-      "I help leaders and practitioners develop the expertise to apply AI meaningfully within their organizations, extending what people can accomplish individually and collectively.",
-      "Our work connects human expertise, organizational knowledge, intelligent systems, and the activities people perform. This can range from developing individual proficiency to creating sophisticated AI-enabled working environments.",
+      "I work with leaders and practitioners to explore how AI can extend the knowledge, creativity, and expertise of their people.",
+      "Beyond individual productivity, I help organizations develop new ways of working with AI, establish how people and intelligent systems collaborate, and build the capabilities to do so effectively and responsibly.",
     ],
     focusAreas: [
       "Executive AI advisory and proficiency.",
