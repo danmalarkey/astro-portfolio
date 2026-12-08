@@ -19,7 +19,6 @@
   --accent-on-dark: color-mix(in srgb, var(--accent) 50%, var(--text-on-dark-primary));
   --night: #22251f;
   --interactive-accent: var(--accent);
-  --text-on-interactive-accent: var(--text-on-dark-primary);
   --spacing-content-gap: clamp(var(--spacing-md), 3vw, var(--spacing-3xl));
   --spacing-row-gap: clamp(calc(var(--spacing-sm) + var(--spacing-2xs)), 2.7vw, var(--spacing-xl));
   --size-touch-target-min: 2.75rem;

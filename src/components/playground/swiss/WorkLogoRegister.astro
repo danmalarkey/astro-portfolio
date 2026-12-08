@@ -69,27 +69,29 @@ const visibleCount = 6;
       const active = visibleCells();
       const cell = active[Math.floor(Math.random() * active.length)];
       const outgoing = cell.firstElementChild as HTMLImageElement;
-      const exit = outgoing.animate([
+      const exit = mobile.matches ? undefined : outgoing.animate([
         { opacity: 1, transform: 'translateY(0)' },
         { opacity: .22, transform: 'translateY(-4px)' },
       ], { duration: 230, easing: 'ease-in', fill: 'forwards' });
 
       try {
-        await exit.finished;
+        await exit?.finished;
         if (!canAnimate()) return;
 
         reserve.shift();
         reserve.push(outgoing);
         cell.replaceChildren(incoming);
-        exit.cancel();
-        await incoming.animate([
-          { opacity: .22, transform: 'translateY(4px)' },
-          { opacity: 1, transform: 'translateY(0)' },
-        ], { duration: 275, easing: 'ease-out' }).finished;
+        exit?.cancel();
+        if (!mobile.matches) {
+          await incoming.animate([
+            { opacity: .22, transform: 'translateY(4px)' },
+            { opacity: 1, transform: 'translateY(0)' },
+          ], { duration: 275, easing: 'ease-out' }).finished;
+        }
       } catch (error) {
         if (!(error instanceof DOMException && error.name === 'AbortError')) throw error;
       } finally {
-        exit.cancel();
+        exit?.cancel();
         swapping = false;
         updateMotion();
       }

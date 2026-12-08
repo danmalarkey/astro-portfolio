@@ -1,5 +1,6 @@
 ---
 import LinkArrow from './LinkArrow.astro';
+import RisingLinkText from './RisingLinkText.astro';
 import type { Exploration } from './explorations';
 
 interface Props {
@@ -18,7 +19,7 @@ const { position, ...image } = entry.image;
     <div class="exploration-copy">
       <p class="exploration-category">{entry.classification}</p>
       <Heading class="exploration-title">
-        <span><span class="rising-link">{entry.title}</span></span>
+        <RisingLinkText>{entry.title}</RisingLinkText>
         <LinkArrow class="exploration-arrow" destination={entry.destination} roll />
       </Heading>
       <p class="exploration-description">{entry.description}</p>

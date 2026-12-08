@@ -1,0 +1,231 @@
+---
+import { base } from '../variations/content';
+import { fastCompanyExploration as article } from './explorations';
+import LinkArrow from './LinkArrow.astro';
+import RisingLinkText from './RisingLinkText.astro';
+
+interface NavigationLink {
+  label: string;
+  href: string;
+  current?: boolean;
+}
+
+interface Props {
+  pages: NavigationLink[];
+  shortcuts: NavigationLink[];
+  connect: NavigationLink[];
+}
+
+const { pages, shortcuts, connect } = Astro.props;
+---
+
+<button class="mobile-navigation-toggle editorial-control-row" type="button" aria-haspopup="dialog" aria-controls="mobile-navigation" hidden>
+  Menu
+</button>
+
+<dialog class="mobile-navigation-popover editorial-dark" id="mobile-navigation" aria-label="Site navigation">
+  <div class="mobile-navigation-frame">
+    <div class="mobile-navigation-header">
+      <div class="grid">
+        <img src={`${base}images/brand/d-logo-halfmoon.svg`} alt="" width="12" height="24" />
+        <form method="dialog">
+          <button class="mobile-navigation-close editorial-control-row" type="submit" autofocus>
+            Close <span aria-hidden="true">×</span>
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <nav class="grid mobile-navigation-body" aria-label="Primary">
+      <ul class="mobile-navigation-pages" role="list">
+        {pages.map(({ label, href, current }) => (
+          <li><a {href} aria-current={current ? 'page' : undefined}><RisingLinkText>{label}</RisingLinkText></a></li>
+        ))}
+      </ul>
+
+      <a class="mobile-navigation-feature" href={article.href}>
+        <p class="editorial-label">{article.linkLabel}</p>
+        <img src={article.image.src} alt="" width={article.image.width} height={article.image.height} loading="lazy" decoding="async" />
+        <div class="mobile-navigation-feature-copy">
+          <p class="mobile-navigation-feature-title"><RisingLinkText>{article.title}</RisingLinkText></p>
+          <LinkArrow destination="external" />
+        </div>
+      </a>
+
+      <div class="mobile-navigation-directory">
+        <ul role="list">
+          {shortcuts.map(({ label, href }) => (
+            <li><a {href}><RisingLinkText>{label}</RisingLinkText></a></li>
+          ))}
+        </ul>
+        <ul aria-label="Connect" role="list">
+          {connect.map(({ label, href }) => (
+            <li><a {href}><RisingLinkText>{label}</RisingLinkText> <LinkArrow destination="external" /></a></li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  </div>
+</dialog>
+
+<style>
+  .mobile-navigation-toggle.editorial-control-row {
+    margin-inline-start: auto;
+    min-inline-size: var(--size-touch-target-min);
+    justify-content: end;
+  }
+
+  .mobile-navigation-toggle, .mobile-navigation-close {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+  }
+
+  .mobile-navigation-popover {
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    color-scheme: dark;
+  }
+
+  :global(html:has(.mobile-navigation-popover[open])) { overflow: hidden; }
+  .mobile-navigation-frame {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    min-block-size: 100%;
+  }
+
+  .mobile-navigation-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    padding-block: var(--spacing-xs);
+    background: var(--night);
+  }
+
+  .mobile-navigation-header .grid { display: flex; justify-content: space-between; align-items: center; }
+  .mobile-navigation-header img { filter: brightness(0) invert(1); }
+  .mobile-navigation-body {
+    row-gap: var(--spacing-lg);
+    grid-template-rows: 1fr auto auto;
+    padding-block: var(--spacing-md) var(--spacing-lg);
+  }
+
+  .mobile-navigation-body ul { list-style: none; padding: 0; }
+  .mobile-navigation-pages, .mobile-navigation-feature, .mobile-navigation-directory { grid-column: 1 / -1; }
+  .mobile-navigation-pages {
+    display: grid;
+    align-self: start;
+    gap: var(--spacing-xs);
+    font: var(--weight-regular) clamp(2.5rem, 11vw, 4rem) / var(--line-height-display) var(--serif);
+    letter-spacing: var(--tracking);
+  }
+
+  .mobile-navigation-pages a, .mobile-navigation-directory a {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-2xs);
+    min-block-size: var(--size-touch-target-min);
+  }
+
+  .mobile-navigation-pages :global(.rising-link) { text-decoration: none; }
+  .mobile-navigation-feature { display: grid; gap: var(--spacing-xs); align-self: end; }
+  .mobile-navigation-feature img {
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  .mobile-navigation-feature-copy { display: flex; justify-content: space-between; align-items: center; gap: var(--spacing-sm); }
+  .mobile-navigation-feature-title { font: var(--weight-regular) var(--story) / var(--line-height-display) var(--serif); }
+  .mobile-navigation-body :global(svg[data-destination]) { flex: none; inline-size: var(--spacing-sm); }
+
+  .mobile-navigation-directory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gap);
+    border-block-start: 1px solid var(--rule);
+    padding-block-start: var(--spacing-sm);
+  }
+  @media (width >= 30rem) {
+    .mobile-navigation-body { grid-template-rows: 1fr auto; }
+    .mobile-navigation-pages { grid-column: 1 / 4; font-size: clamp(2.5rem, 7vw, 4rem); }
+    .mobile-navigation-feature { grid-column: 4 / -1; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .mobile-navigation-popover {
+      transform-origin: center;
+      transition:
+        opacity var(--swiss-motion-responsive) var(--swiss-motion-easing),
+        transform var(--swiss-motion-responsive) var(--swiss-motion-easing);
+    }
+    .mobile-navigation-popover[data-closing] {
+      opacity: 0;
+      transform: scale(.98);
+    }
+    @starting-style {
+      .mobile-navigation-popover[open] {
+        opacity: 0;
+        transform: scale(.98);
+      }
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.mobile-navigation-toggle');
+  const popover = document.querySelector<HTMLDialogElement>('#mobile-navigation');
+
+  if (toggle && popover && typeof popover.showModal === 'function') {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      delete popover.dataset.closing;
+      popover.showModal();
+    });
+
+    const dismiss = (event: Event) => {
+      event.preventDefault();
+      if (popover.hasAttribute('data-closing')) return;
+      popover.dataset.closing = '';
+
+      // Keep the native modal and its focus management active through the exit.
+      const finish = () => {
+        if (!popover.hasAttribute('data-closing')) return;
+        popover.close();
+        delete popover.dataset.closing;
+      };
+      const transitions = popover.getAnimations();
+      if (transitions.length) {
+        void Promise.allSettled(transitions.map(transition => transition.finished)).then(finish);
+      } else {
+        finish();
+      }
+    };
+
+    popover.addEventListener('cancel', dismiss);
+    popover.addEventListener('submit', dismiss);
+    popover.addEventListener('click', event => {
+      if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (event.target instanceof Element && event.target.closest('a[href]')) popover.close();
+    });
+
+    const desktop = window.matchMedia('(width > 43.75rem)');
+    desktop.addEventListener('change', () => {
+      if (desktop.matches && popover.open) popover.close();
+    });
+  }
+</script>

@@ -4,6 +4,7 @@ import PrincipleGraphic from './PrincipleGraphic.astro';
 import { workWithMePath } from '../../../data/work-with-me';
 import { engagements } from './home-content';
 import LinkArrow from './LinkArrow.astro';
+import RisingLinkText from './RisingLinkText.astro';
 
 type Principle = ComponentProps<typeof PrincipleGraphic>['principle'];
 
@@ -62,7 +63,7 @@ const panels = principles
               </header>
               <div class="engagement-panel-footer">
                 <p class="engagement-description">{item.body}</p>
-                {'href' in item && <a class="engagement-panel-action" href={item.href} aria-label={`Work with me on ${item.title.toLowerCase()}`}><span class="rising-link">Work with me</span></a>}
+                {'href' in item && <a class="engagement-panel-action" href={item.href} aria-label={`Work with me on ${item.title.toLowerCase()}`}><RisingLinkText>Work with me</RisingLinkText></a>}
                 <button class="engagement-panel-number" type="button" aria-label={`Return to ${item.title}`} aria-hidden="true" disabled>
                   <span class="engagement-panel-number-line" aria-hidden="true">
                     {'graphic' in item
@@ -78,7 +79,7 @@ const panels = principles
           <h3>Let’s <span>talk.</span></h3>
           <div class="engagement-panel-footer">
             <p class="engagement-description">Available for select advisory, consulting, and fractional leadership engagements where sharper direction and stronger product design leadership can move the work forward.</p>
-            <a class="engagement-panel-action" href={`${workWithMePath}#discovery-conversation`}><span class="rising-link">Book a call</span></a>
+            <a class="engagement-panel-action" href={`${workWithMePath}#discovery-conversation`}><RisingLinkText>Book a call</RisingLinkText></a>
           </div>
         </article>}
       </div>
