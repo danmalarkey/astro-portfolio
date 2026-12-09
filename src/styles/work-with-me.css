@@ -156,7 +156,10 @@
     gap: var(--space-paragraph);
     padding: min(var(--spacing-content-gap), var(--spacing-2xl));
   }
+  .work-pathway.work-stone { padding: calc(min(var(--spacing-content-gap), var(--spacing-2xl)) + var(--spacing-sm)); }
+  .work-pathway-list { margin-block-start: var(--spacing-sm); }
   .work-pathway-heading { font-size: var(--headline); }
+  .work-pathway .work-pathway-heading + p { margin-block-start: var(--spacing-4xl); }
   .work-pathway-action { margin-block-start: auto; }
   @media (width > 57rem) {
     .work-pathway { min-block-size: calc((100cqi - var(--gap)) / 2); }
@@ -169,6 +172,7 @@
     .expertise-organization-logos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .work-advisory-starting, .work-advisory-included { margin-block-start: var(--spacing-xs); }
     .work-pathways { padding-block: var(--spacing-2xl); }
+    .work-pathway .work-pathway-heading + p { margin-block-start: var(--spacing-lg); }
     .work-advisory-intro, .work-advisory-starting, .work-session-terms, .work-advisory-included,
     .work-offering-position, .work-offering-capabilities, .work-offering-outcome,
     .work-offering-applications, .work-offering-deliverables,

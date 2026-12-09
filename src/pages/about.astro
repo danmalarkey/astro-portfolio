@@ -3,6 +3,7 @@ import whiteboardPhoto from "../assets/images/playground/editorial/leadership-wo
 import EngagementPanels from "../components/playground/swiss/EngagementPanels.astro";
 import EditorialLinkRows from "../components/playground/swiss/EditorialLinkRows.astro";
 import { workWithMePath } from "../data/work-with-me";
+import { fastCompanyExploration, fastCompanyIssue } from "../components/playground/swiss/explorations";
 import SwissHero from "../components/playground/swiss/SwissHero.astro";
 import SwissLayout from "../components/playground/swiss/SwissLayout.astro";
 import "../styles/about.css";
@@ -11,7 +12,7 @@ const designPrinciples = [
   {
     id: "clarity",
     title: "Clarity before execution",
-    body: "Establish a shared understanding of what we're trying to accomplish before committing resources to it.",
+    body: "Establish what success looks like before committing resources.",
   },
   {
     id: "model",
@@ -26,7 +27,7 @@ const designPrinciples = [
   {
     id: "standards",
     title: "Build lasting capability",
-    body: "Develop the people, knowledge, and organizational practices that create and sustain a competitive advantage for the business.",
+    body: "Develop people, preserve knowledge, and establish practices that outlast individual initiatives.",
   },
   {
     id: "rigor",
@@ -41,6 +42,15 @@ const designPrinciples = [
 ] as const;
 
 const recommendations: { quote: string; name: string; role: string }[] = [];
+
+const press = [
+  {
+    title: fastCompanyExploration.title,
+    details: `${fastCompanyExploration.publication} · ${fastCompanyIssue}`,
+    body: fastCompanyExploration.description,
+    href: fastCompanyExploration.href,
+  },
+];
 
 const opportunities = [
   {
@@ -64,8 +74,8 @@ const opportunities = [
 
 <SwissLayout
   page="about"
-  title="About Dan Malarkey | Product Design, Systems, and Delivery Leadership"
-  description="About Dan Malarkey, a Chief Product Designer focused on clarity, systems, standards, accessibility, AI-enabled work, and responsible execution."
+  title="About Dan Malarkey | Chief Product Designer at feature[23]"
+  description="Meet Dan Malarkey, Chief Product Designer at feature[23] in Jacksonville, Florida, and learn how he builds design practices and leads product design."
 >
   <SwissHero
     title="Design is a way of thinking."
@@ -91,8 +101,8 @@ const opportunities = [
     <div class="grid about-grid">
       <h2 class="editorial-heading principles-heading" id="leadership-title">The principles<br /> behind my work.</h2>
       <div class="principles-intro editorial-body subgrid">
-        <p>My approach is systems-led and people-first. I believe the systems we establish should enable human ambition rather than constrain it.</p>
-        <p>This applies as much to how we develop organizations and their capabilities as it does to the products and experiences we create.</p>
+        <p>I believe alignment across business, people, and technology begins with a shared understanding of where an organization is going and why. It gives people the context to make informed decisions beyond their own areas of responsibility.</p>
+        <p>That understanding should evolve as the organization learns. The insights gained through our work should inform not only the products and experiences we create, but also how the business itself operates and develops.</p>
       </div>
     </div>
     <EngagementPanels principles={designPrinciples} />
@@ -113,6 +123,13 @@ const opportunities = [
       </div>
     </section>
   )}
+
+  <section class="interval editorial-dark" id="press" aria-labelledby="press-title">
+    <div class="grid about-grid">
+      <h2 class="editorial-heading about-heading" id="press-title">Press &amp; recognition.</h2>
+      <EditorialLinkRows id="press-coverage" rows={press} />
+    </div>
+  </section>
 
   <section class="interval editorial-dark" aria-labelledby="connect-title">
     <div class="grid about-connect-grid">

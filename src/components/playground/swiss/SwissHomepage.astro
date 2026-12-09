@@ -9,7 +9,7 @@ import ExplorationEntry from './ExplorationEntry.astro';
 import SelectedWorkGallery from './SelectedWorkGallery.astro';
 import WorkLogoRegister from './WorkLogoRegister.astro';
 import { base, headline, position } from '../variations/content';
-import { explorations } from './explorations';
+import { explorations, fastCompanyExploration } from './explorations';
 import { practice, approach } from './home-content';
 // import { focus } from './home-content';
 
@@ -24,8 +24,8 @@ const url = (value: string) => base + value.replace(/^\//, '');
 ---
 
 <SwissLayout
-  title={preview ? 'Dan Malarkey — Swiss | Playground' : 'Dan Malarkey | Product Design Leadership and Selected Work'}
-  description="Selected work and product design leadership connecting business direction, how people work, product systems, and delivery."
+  title={preview ? 'Dan Malarkey — Swiss | Playground' : 'Dan Malarkey | Product Design Leadership & Strategy'}
+  description="Dan Malarkey is Chief Product Designer at feature[23]. Explore his work in product design leadership, product strategy, and AI enablement."
   home
   preview={preview}
 >
@@ -39,7 +39,7 @@ const url = (value: string) => base + value.replace(/^\//, '');
       height: 1330,
     }}
   >
-    I’m at my best when the path forward isn’t obvious. I help leaders see possibilities they hadn’t considered, work through competing priorities, and expand their understanding of what their organizations can achieve.
+    I’m at my best when the path forward isn’t obvious. Through product design leadership and strategy, I help executives see possibilities they hadn’t considered, work through competing priorities, and expand their understanding of what their organizations can achieve.
   </SwissHero>
 
   <section class="practice editorial-dark hero-followup interval" aria-labelledby="practice-title">
@@ -104,7 +104,7 @@ const url = (value: string) => base + value.replace(/^\//, '');
 
   <section class="approach-band editorial-interval" aria-labelledby="approach-title">
     <div class="grid">
-      <h2 class="editorial-heading" id="approach-title">I create coherence across business ambition, human activity, and product innovation.</h2>
+      <h2 class="editorial-heading" id="approach-title">I help businesses innovate with greater confidence.</h2>
       {approach.map(item => (
         <article class:list={['approach-concept', 'subgrid', `approach-${item.graphic}`]}>
           <DotMatrix class="approach-art" matrix={item.matrix} hoverOrder={item.hoverOrder} />
@@ -151,7 +151,7 @@ const url = (value: string) => base + value.replace(/^\//, '');
       <header class="explorations-heading subgrid">
         <h2 id="explorations-title">Explorations</h2>
       </header>
-      {explorations.map(entry => <ExplorationEntry entry={entry} />)}
+      {explorations.filter(entry => entry !== fastCompanyExploration).map(entry => <ExplorationEntry entry={entry} />)}
     </div>
   </section>
   <BookShelf />

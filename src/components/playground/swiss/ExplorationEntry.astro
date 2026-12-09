@@ -17,7 +17,7 @@ const { position, ...image } = entry.image;
   <a class="exploration-entry-link subgrid" href={entry.href} aria-label={linkLabel}>
     <div class="exploration-image"><img {...image} style={position && { objectPosition: position }} loading="lazy" decoding="async" /></div>
     <div class="exploration-copy">
-      <p class="exploration-category">{entry.classification}</p>
+      <p class="exploration-category">{entry.classification}{entry.publication && ` · ${entry.publication}`}</p>
       <Heading class="exploration-title">
         <RisingLinkText>{entry.title}</RisingLinkText>
         <LinkArrow class="exploration-arrow" destination={entry.destination} roll />

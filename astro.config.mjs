@@ -6,7 +6,7 @@ const isGitHubPagesBuild =
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://danmalarkey.github.io',
+  site: 'https://www.danmalarkey.com',
   base: isGitHubPagesBuild ? '/astro-portfolio' : '/',
   devToolbar: {
     enabled: false

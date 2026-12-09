@@ -26,8 +26,8 @@
   .principles-intro { align-items: start; row-gap: var(--space-paragraph); }
   .principles-intro > p { grid-column: 1 / -1; max-inline-size: var(--measure-prose); }
   @media (width > 43.75rem) {
-    .principles-intro > p { grid-column: 1 / 4; }
-    .principles-intro > p + p { grid-column: 5 / 8; }
+    .principles-intro > p { grid-column: 1 / 6; }
+    .principles-intro > p + p { grid-column: 7 / 12; }
   }
   .about-editorial-list { padding: 0; list-style: none; }
   .about-editorial-list > li:first-child { border-block-start: 1px solid var(--rule); }

@@ -164,7 +164,7 @@ export const practice = [
       "Systems-led, people-first",
       "operating model"
     ],
-    "text": "Building systems that enable human ambition and expand the possibilities of what people and businesses can achieve.",
+    "text": "Building systems that unlock human potential and expand the possibilities of what people and businesses can achieve.",
     "outlineImage": "images/home-v3/practice/practice-helmet-outline.svg",
     "detailImage": "images/home-v3/practice/practice-helmet-detail.png"
   }
@@ -208,7 +208,7 @@ export const approach = [
   {
     "graphic": "formation",
     "label": "Product innovation",
-    "title": "Turn vision into meaningful impact.",
+    "title": "Invent through experimentation.",
     "description": "Translate ideas into concepts, experiences, and working systems that people can understand, evaluate, and build upon.",
     "matrix": [
       [1, 1, 1, 1, 1],
@@ -255,25 +255,25 @@ export const engagements = [
   {
     id: "fractional-product-leadership",
     title: "Fractional Product & Design Leadership",
-    cardFit: "I work as part of your leadership team, contributing to business and product strategy, leading design, developing talent, and establishing the culture and practices that allow innovation to scale.",
+    cardFit: "I provide ongoing leadership across business strategy, organizational development, and design, without the commitment of a full-time hire.",
     conceptLabel: "A design executive on your leadership team.",
   },
   {
     id: "product-strategy",
     title: "Product Strategy",
-    cardFit: "From evaluating new product ideas to reconsidering existing investments, I bring an independent perspective to the decisions that influence commercial viability, market differentiation, and long-term growth.",
+    cardFit: "I help leaders align teams around a product vision, decide what deserves investment, and establish measures of success.",
     conceptLabel: "Investments that shape your business.",
   },
   {
     id: "experience-innovation",
     title: "Experience Innovation",
-    cardFit: "I work with organizations to invent, improve, and reimagine the products, services, and operational experiences through which they create value.",
+    cardFit: "I explore new products, services, and ways of working that improve the experiences of people and the performance of the business.",
     conceptLabel: "Expand the value your business offers.",
   },
   {
     id: "ai-enablement",
     title: "AI Enablement",
-    cardFit: "I work directly with leaders and practitioners to integrate AI into their everyday work, developing the knowledge, workflows, and shared practices that enable people to accomplish more with the expertise they already possess.",
+    cardFit: "I work with leaders and practitioners to apply AI within their disciplines, connect it to organizational knowledge, and establish practices for collaboration and quality.",
     conceptLabel: "Build AI expertise across your organization.",
   },
 ];

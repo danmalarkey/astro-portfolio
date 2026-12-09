@@ -80,7 +80,7 @@ export const offerings: Offering[] = [
         description: "Develop the conditions, practices, and working environments that enable people to explore ideas and realize them.",
       },
     ],
-    outcome: "Executive design leadership without the commitment of a full-time hire, providing continuity across the decisions, people, and work that shape your design practice.",
+    outcome: "Executive design leadership without the commitment of a full-time hire, providing continuity across leadership decisions, organizational changes, and active initiatives.",
     details: "An ongoing fractional executive relationship. We establish my mandate, responsibilities, involvement in leadership decisions, and time commitment around the needs of your organization.",
     deliverables: [
       "Design department strategy and mandate.",
@@ -297,15 +297,19 @@ export const selectedExperience = [
 ];
 
 export const deliveryCapabilities = [
-  'Custom software development',
-  'Software architecture and engineering',
-  'Product design and development',
-  'Platform modernization',
-  'AI engineering and integrations',
-  'Ongoing software evolution and support',
+  'Build vs. Buy',
+  'Custom Software Development',
+  'Legacy Modernization',
+  'AI Initiatives',
+  'Digital Experience',
+  'Program Management',
 ];
 
 export const questions = [
+  {
+    question: "Are you open to employment opportunities?",
+    answer: "I'm not seeking employment opportunities at this time. I'm happy in my role as Chief Product Designer at feature[23] and remain committed to the continued growth of our design practice and the company.",
+  },
   {
     question: "Can you work alongside our existing teams and partners?",
     answer: "Yes. I can work directly with your leadership, internal practitioners, and external partners, complementing the expertise already available within your organization.",

@@ -1,4 +1,6 @@
 ---
+import { getImage } from 'astro:assets';
+import workshopPhoto from '../../../assets/images/playground/editorial/leadership-workshop.webp';
 import GoogleAnalytics from '../../GoogleAnalytics.astro';
 import Switcher from '../VariationSwitcher.astro';
 import { base, headline } from '../variations/content';
@@ -18,6 +20,15 @@ interface Props {
 
 const { title, description, home = false, page, preview = false } = Astro.props;
 const url = (path: string) => base + path;
+const canonical = new URL(page ? `/${page}/` : '/', Astro.site);
+const shareImage = preview ? null : await getImage({
+  src: workshopPhoto,
+  width: 1050,
+  height: 550,
+  fit: 'cover',
+  format: 'jpeg',
+});
+const shareImageUrl = shareImage && new URL(shareImage.src.slice(base.length), Astro.site);
 const homePath = home ? '' : base;
 const selectedWork = { label: 'Selected work', href: `${homePath}#work` };
 const about = { label: 'About', href: url('about/'), current: page === 'about' };
@@ -26,11 +37,25 @@ const explorations = { label: 'Explorations', href: `${homePath}#explorations` }
 const contact = { label: 'Contact', href: '#contact' };
 const navigation = [selectedWork, about, workWithMe, explorations, contact];
 const mobilePages = [{ label: 'Home', href: home ? '#top' : base, current: home }, about, workWithMe];
+const linkedInUrl = 'https://www.linkedin.com/in/danmalarkey/';
 const connectLinks = [
   { label: 'Email', href: 'mailto:hello@danmalarkey.com' },
-  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/danmalarkey/' },
+  { label: 'LinkedIn', href: linkedInUrl },
   { label: 'GitHub', href: 'https://github.com/danmalarkey' },
 ];
+const profile = page === 'about' && {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  url: canonical.href,
+  mainEntity: {
+    '@type': 'Person',
+    '@id': `${canonical.href}#dan-malarkey`,
+    name: 'Dan Malarkey',
+    jobTitle: 'Chief Product Designer',
+    worksFor: { '@type': 'Organization', name: 'feature[23]' },
+    sameAs: [linkedInUrl],
+  },
+};
 ---
 
 <!doctype html>
@@ -43,6 +68,20 @@ const connectLinks = [
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+    {shareImageUrl && (
+      <>
+        <link rel="canonical" href={canonical.href} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Dan Malarkey" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical.href} />
+        <meta property="og:image" content={shareImageUrl.href} />
+        <meta property="og:image:alt" content="Dan discussing a diagram at a whiteboard with two colleagues." />
+        <meta name="twitter:card" content="summary_large_image" />
+        {profile && <script type="application/ld+json" set:html={JSON.stringify(profile)} />}
+      </>
+    )}
     {!preview && <GoogleAnalytics />}
   </head>
   <body class="swiss">
