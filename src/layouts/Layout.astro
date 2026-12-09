@@ -24,7 +24,7 @@ const inferredBaseUrl = Astro.url.pathname.startsWith('/astro-portfolio') ? '/as
 		<meta charset="UTF-8" />
 		<meta name="description" content={resolvedDescription} />
 		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href={`${inferredBaseUrl}favicon.svg`} />
+		<link rel="icon" href={`${inferredBaseUrl}favicon.png`} type="image/png" sizes="96x96" />
 		<meta name="generator" content={Astro.generator} />
 		<title>{resolvedTitle}</title>
 		<GoogleAnalytics />
