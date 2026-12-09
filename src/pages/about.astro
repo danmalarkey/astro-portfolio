@@ -1,4 +1,9 @@
 ---
+import { Image } from "astro:assets";
+import ashevillePhoto from "../../public/images/about/asheville-pic.JPG";
+import drillstackPhoto from "../../public/images/about/drillstack-group.JPG";
+import familyPhoto from "../../public/images/about/dan-family.JPG";
+import songlinkrPhoto from "../../public/images/about/about-songlinkr.jpg";
 import whiteboardPhoto from "../assets/images/playground/editorial/leadership-workshop.webp";
 import EngagementPanels from "../components/playground/swiss/EngagementPanels.astro";
 import EditorialLinkRows from "../components/playground/swiss/EditorialLinkRows.astro";
@@ -49,6 +54,30 @@ const press = [
     details: `${fastCompanyExploration.publication} · ${fastCompanyIssue}`,
     body: "Interviewed and quoted by Clive Thompson on the implications of AI for design and software creation.",
     href: fastCompanyExploration.href,
+  },
+];
+
+const aboutPhotos = [
+  {
+    image: familyPhoto,
+    alt: "Dan and Lola walking side by side through a cloud of mist.",
+    caption: "Me and Lola at Universal Studios",
+  },
+  {
+    image: ashevillePhoto,
+    alt: "Dan and his family smiling for an outdoor selfie.",
+    caption: "Our first trip to Asheville, NC",
+  },
+  {
+    image: songlinkrPhoto,
+    alt: "Dan pointing to the Songlinkr interface on a monitor.",
+    caption: "Songlinkr working session",
+    position: "right center",
+  },
+  {
+    image: drillstackPhoto,
+    alt: "Dan and two colleagues posing in front of the Drillstack booth.",
+    caption: "Pro Bowl weekend with the Drillstack crew at USA Football’s National Conference in Orlando, FL (2017).",
   },
 ];
 
@@ -128,6 +157,25 @@ const opportunities = [
     <div class="grid about-grid">
       <h2 class="editorial-heading about-heading" id="press-title">Press &amp; recognition.</h2>
       <EditorialLinkRows id="press-coverage" rows={press} />
+    </div>
+  </section>
+
+  <section class="interval" id="life-outside-work" aria-label="About photo gallery">
+    <div class="grid about-photo-grid">
+      {aboutPhotos.map(({ image, alt, caption, position }) => (
+        <figure class="about-photo">
+          <Image
+            src={image}
+            {alt}
+            width={960}
+            widths={[400, 720, 960]}
+            sizes="(max-width: 43.75rem) 50vw, 25vw"
+            loading="lazy"
+            style={position && { "object-position": position }}
+          />
+          <figcaption class="editorial-label">{caption}</figcaption>
+        </figure>
+      ))}
     </div>
   </section>
 

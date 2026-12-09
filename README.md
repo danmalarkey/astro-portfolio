@@ -18,14 +18,7 @@ npm run dev
 
 ## Google tag
 
-The production build includes Google Analytics when `PUBLIC_GOOGLE_TAG_ID` is configured. Local development does not send analytics events.
-
-1. In Google Analytics, create a GA4 web data stream and copy its Measurement ID (for example, `G-XXXXXXXXXX`).
-2. In this GitHub repository, open **Settings > Secrets and variables > Actions > Variables**.
-3. Add a repository variable named `PUBLIC_GOOGLE_TAG_ID` with the Measurement ID as its value.
-4. Run the GitHub Pages workflow or push to `main` to deploy the configured tag.
-
-For a local production build, copy `.env.example` to `.env.production`, add the Measurement ID, and run `npm run build`.
+The public GA4 Measurement ID is set in [`src/data/google-analytics.mjs`](src/data/google-analytics.mjs). Local production builds and GitHub Pages builds use this same setting. The production build fails if the homepage, About, or Work with me is missing the configured Google tag. Local development does not send analytics events.
 
 ## Scripts
 

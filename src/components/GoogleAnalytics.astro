@@ -1,12 +1,10 @@
 ---
-const googleTagId = import.meta.env.PROD
-  ? import.meta.env.PUBLIC_GOOGLE_TAG_ID?.trim()
-  : undefined;
+import { googleTagId, googleTagScriptUrl } from '../data/google-analytics.mjs';
 ---
 
-{googleTagId && (
+{import.meta.env.PROD && (
   <>
-    <script async src={`https://www.googletagmanager.com/gtag/js?id=${googleTagId}`}></script>
+    <script is:inline async src={googleTagScriptUrl}></script>
     <script is:inline define:vars={{ googleTagId }}>
       window.dataLayer = window.dataLayer || [];
       function gtag() { dataLayer.push(arguments); }
