@@ -9,7 +9,7 @@ import ExplorationEntry from './ExplorationEntry.astro';
 import SelectedWorkGallery from './SelectedWorkGallery.astro';
 import WorkLogoRegister from './WorkLogoRegister.astro';
 import { base, headline, position } from '../variations/content';
-import { explorations, fastCompanyExploration } from './explorations';
+import { explorations } from './explorations';
 import { practice, approach } from './home-content';
 // import { focus } from './home-content';
 
@@ -151,7 +151,7 @@ const url = (value: string) => base + value.replace(/^\//, '');
       <header class="explorations-heading subgrid">
         <h2 id="explorations-title">Explorations</h2>
       </header>
-      {explorations.filter(entry => entry !== fastCompanyExploration).map(entry => <ExplorationEntry entry={entry} />)}
+      {explorations.map(entry => <ExplorationEntry entry={entry} />)}
     </div>
   </section>
   <BookShelf />

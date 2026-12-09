@@ -13,11 +13,13 @@ export interface Exploration {
   linkLabel?: string;
 }
 
+export const fastCompanyIssue = 'Winter 2026/2027';
+
 export const fastCompanyExploration = {
   classification: 'Press',
   publication: 'Fast Company',
   title: 'Figma’s Fight for Survival',
-  description: 'Interviewed and quoted by Clive Thompson on the implications of AI for design and software creation.',
+  description: `Interviewed by Clive Thompson on how AI is changing design tools and the way software is created. Published in the ${fastCompanyIssue} print issue.`,
   image: {
     src: `${base}images/playground/swiss/fast-company-figma.webp`,
     alt: 'A toy conductor in a blue coat leads four robot musicians.',
@@ -29,8 +31,6 @@ export const fastCompanyExploration = {
   destination: 'external',
   linkLabel: 'Read on Fast Company',
 } satisfies Exploration;
-
-export const fastCompanyIssue = 'Winter 2026/2027';
 
 export const explorations: [Exploration, ...Exploration[]] = [
   fastCompanyExploration,
